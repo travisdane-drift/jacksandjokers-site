@@ -256,7 +256,7 @@ PICKS = [
  ("blue", "Watkins Glen", "Dalton and Faruk", "Door to door through the fast stuff.", "a8C1vR99ywM?t=6148"),
  ("pink", "Lime Rock", "Travis, Turns 1 and 2", "Linked, on camera, start to finish.", "ww9aPrlUUd0?t=24178"),
  ("purple", "Watkins Glen", "Corey on the skidpad", "The New Edge gets its screen time.", "a8C1vR99ywM?t=26377"),
- ("blue", "Gingerman", "Dalton goes off", "It happens. The cameras were kind enough to catch it.", "sElSvNxOb8s?t=6082"),
+ ("blue", "Lime Rock", "Dalton and JTP", "On track with Formula Drift winner Justin Pawlak.", "L3ZaQwAnEw0?t=31396"),
 ]
 PICKS_HTML = "".join(
     f'<a href="{B}{u}" style="--c:var(--{c})"><span class="top"><span class="k" style="color:var(--{c})">{ev}</span><span class="go"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span></span><span><b>{t}</b><small>{d}</small></span></a>'
