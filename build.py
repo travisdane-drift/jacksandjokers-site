@@ -256,7 +256,7 @@ PICKS = [
  ("blue", "Watkins Glen", "Dalton and Faruk", "Chasing through the smoke at Watkins Glen.", "a8C1vR99ywM?t=6148", "clip-dalton-faruk.jpg", "Broadcast frame of the Fox body from behind, sideways through a corner, following another car into a cloud of tire smoke"),
  ("pink", "Lime Rock", "Travis, Turns 1 and 2", "Linked, on camera, start to finish.", "ww9aPrlUUd0?t=24178", "clip-travis-limerock.jpg", "Broadcast frame of the My Little Pony car coming at the camera sideways through its own smoke at Lime Rock Park"),
  ("purple", "Watkins Glen", "Corey on the skidpad", "The New Edge gets its screen time.", "a8C1vR99ywM?t=26377", "clip-corey-skidpad.jpg", "Broadcast frame of Corey's black and red New Edge Mustang sliding past the barriers on the Watkins Glen skidpad"),
- ("blue", "Lime Rock", "Dalton and JTP", "On track with Formula Drift winner Justin Pawlak.", "L3ZaQwAnEw0?t=31396"),
+ ("blue", "Lime Rock", "Dalton and JTP", "On track with Formula Drift winner Justin Pawlak.", "L3ZaQwAnEw0?t=31396", "clip-dalton-jtp.jpg", "Aerial broadcast frame at Lime Rock Park: a teal Mustang leads through a long corner with a group of cars, including the Fox body, sliding behind it"),
 ]
 PICKS_HTML = "".join(
     f'<a href="{B}{p[4]}" style="--c:var(--{p[0]})"{" class=img" if len(p) > 5 else ""}>' + (f'<img src="img/{p[5]}" alt="{p[6]}" loading="lazy">' if len(p) > 5 else "") +
