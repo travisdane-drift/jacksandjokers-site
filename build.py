@@ -285,7 +285,7 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <div class="feature" style="min-height:520px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke">{PLAY}
 <div class="cap"><p class="k" style="color:var(--ink)">Latest episode · Race Fuel Recap</p>
 <p class="d" style="font-size:clamp(34px,4vw,56px);margin-top:8px">GRIDLIFE Watkins Glen</p>
-<p class="small soft" style="margin-top:8px">Three cars, one very fast carousel and a camera car that worked harder than anyone. {T("YouTube link")}</p></div></div>
+<p class="small soft" style="margin-top:8px">Three cars, one very fast carousel and a camera car that worked harder than anyone.</p></div></div>
 </div></section>
 <section><div class="wrap" style="padding-top:56px">
 <div class="row chips" data-filter="media" role="group" aria-label="Filter media">
