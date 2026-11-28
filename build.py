@@ -33,7 +33,14 @@ def page(fname, title, desc, body, hero=False):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="img/hero-tandem.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jacks &amp; Jokers Garage">
+<meta property="og:url" content="https://jacksandjokersgarage.com/{'' if fname == 'index.html' else fname}">
+<meta property="og:image" content="https://jacksandjokersgarage.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two Jacks &amp; Jokers Mustangs drifting together at night in tire smoke">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A0A0C">
 <!-- Remove the next line at launch so search engines can list the site -->
 <meta name="robots" content="noindex">
