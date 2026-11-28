@@ -237,6 +237,9 @@ TILES = "".join([
     tile("Photo", "teal", "tandem.jpg", "Two Mustangs in tandem in front of a grandstand", "Tandem in front of a full house"),
     tile("Photo", "teal", "fox-dirt.jpg", "Fox body kicking up dirt off the edge of the track", "Dalton goes gardening"),
     tile("Photo", "teal", "mlp-paddock.jpg", "The My Little Pony car parked in the paddock", "Paddock parking, pony edition"),
+    tile("Photo", "teal", "mlp-holley-1.jpg", "The My Little Pony car sliding along the wall under a Holley banner", "Under the Holley banner"),
+    tile("Photo", "teal", "fox-bw.jpg", "Black and white shot of the Fox body throwing smoke past empty grandstands", "In black and white"),
+    tile("Photo", "teal", "mlp-holley-2.jpg", "The My Little Pony car at full lock in front of a crowd on the hill", "Ford Fest, full lock"),
 ])
 
 B = "https://youtu.be/"
@@ -463,7 +466,7 @@ driver("travis", "pink", "Travis", "The My Little Pony car", "Travis Dane Uhl, N
        [("Pre-run ritual", "Quick left-right on the wheel and a double tap of the handbrake"), ("Song in the pits", "&ldquo;Pink Pony Club&rdquo;"), ("Track-day food", "Hot dawgs. All day, every day"),
         ("Most-broken part", "Power steering pump"), ("Dream tandem partner", "Adam Heishman"), ("If not a Mustang", "An 86 chassis"), ("Can't live without in the van", "AC"),
         ("Most likely to hit a cone", "Me"), ("Driving in three words", "Drive hard always"), ("Unlimited parts budget", "Link ECU and a supercharger")],
-       [("mlp-side.jpg", "The My Little Pony car side-on at full lock"), ("mlp-pan.jpg", "The car mid-slide on the oval"), ("mlp-paddock.jpg", "The car parked in the paddock, showing the livery"), ("mlp-front.jpg", "The car from the front, pink with a carbon hood"), ("tandem-night-1.jpg", "Chasing the Fox body through smoke at night"), ("team-dusk.jpg", "Both cars at dusk with underglow lit")],
+       [("mlp-side.jpg", "The My Little Pony car side-on at full lock"), ("mlp-pan.jpg", "The car mid-slide on the oval"), ("mlp-paddock.jpg", "The car parked in the paddock, showing the livery"), ("mlp-front.jpg", "The car from the front, pink with a carbon hood"), ("mlp-holley-1.jpg", "Sliding along the wall under the Holley banner"), ("mlp-holley-2.jpg", "At full lock in front of the crowd at Holley Ford Fest"), ("mlp-holley-3.jpg", "The car mid-corner at Holley Ford Fest, showing the full livery"), ("tandem-night-1.jpg", "Chasing the Fox body through smoke at night"), ("team-dusk.jpg", "Both cars at dusk with underglow lit")],
        "@mylittleponycar", [O["dalton"], O["corey"]])
 
 driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Lead mechanic, fabricator and parts designer. Also drives a bit.",
@@ -477,7 +480,7 @@ driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Lead mechanic, fabricat
        spec({"Chassis": "Fox body Mustang notchback", "Engine": "Turbocharged Ford EcoBoost swap", "Front suspension": "Synergy", "Cage and safety": "Cage Kits FIA roll cage", "Fuel system": "Radium fuel cell", "Built by": "Dalton, on Stroup Performance mounts"}),
        ["GRIDLIFE Gingerman", "GRIDLIFE Watkins Glen", "GRIDLIFE Lime Rock Park", "Carlisle Ford Nationals", "Holley Ford Fest"],
        blank_quick,
-       [("fox-cone.jpg", "The Fox body sliding past a cone with a second car in the smoke behind"), ("fox-side.jpg", "The Fox body in a panning shot"), ("fox-bank.jpg", "The Fox body on the banking under the lights"), ("fox-grid.jpg", "The Fox body side-on with a camera on the roof"), ("fox-rear.jpg", "The Fox body from behind, mid-slide"), ("fox-dirt.jpg", "The Fox body kicking up dirt off the edge of the track"), ("tandem-night-3.jpg", "Leading the My Little Pony car at night")],
+       [("fox-cone.jpg", "The Fox body sliding past a cone with a second car in the smoke behind"), ("fox-side.jpg", "The Fox body in a panning shot"), ("fox-bank.jpg", "The Fox body on the banking under the lights"), ("fox-grid.jpg", "The Fox body side-on with a camera on the roof"), ("fox-rear.jpg", "The Fox body from behind, mid-slide"), ("fox-dirt.jpg", "The Fox body kicking up dirt off the edge of the track"), ("fox-bw.jpg", "Black and white shot of the Fox body throwing smoke past empty grandstands"), ("tandem-night-3.jpg", "Leading the My Little Pony car at night")],
        "@stroup_performance", [O["travis"], O["corey"]])
 
 driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the team, and the widest. New livery coming for 2027.",
