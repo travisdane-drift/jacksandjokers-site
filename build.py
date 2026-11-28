@@ -73,7 +73,7 @@ DRIVERS = f"""
 <article class="card" style="--c:var(--blue)"><img src="img/fox-pan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">
 <div class="body"><p class="k">EcoBoost Fox body</p><h3 class="d h3" style="margin-top:8px">Dalton</h3>
 <p class="small soft" style="margin-top:12px">A turbo EcoBoost where the V8 is supposed to be, built by the guy who designs the swap kits. He has a habit of ending up on the broadcast.</p><a href="dalton.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
-<article class="card" style="--c:var(--purple)"><img src="img/corey-concept-card.jpg" alt="Concept sketch of a widebody New Edge Mustang drift car in a black, pink, blue and purple livery" loading="lazy">
+<article class="card" style="--c:var(--purple)"><img src="img/corey-concept.jpg" alt="Concept study sheet of a widebody New Edge Mustang drift car in a black, pink, blue and purple livery" loading="lazy" style="object-fit:contain;background:#fff">
 <div class="body"><p class="k">Widebody New Edge · 4.6</p><h3 class="d h3" style="margin-top:8px">Corey</h3>
 <p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. Concept sketch shown until the real thing is ready for its close-up.</p><a href="corey.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
 """
@@ -158,7 +158,7 @@ page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
 
 # ---------------------------------------------------------------- Team
 def bio(color, kicker, name, img, alt, paras, season, flip=False, link=""):
-    pic = f'<img src="img/{img}" alt="{alt}" loading="lazy" style="flex:1 1 420px;min-width:0;height:400px;object-fit:cover;border-radius:6px">' if img else f'<div class="ph" style="flex:1 1 420px;height:400px;border-radius:6px">{alt}</div>'
+    pic = f'<img src="img/{img}" alt="{alt}" loading="lazy" style="flex:1 1 420px;min-width:0;height:400px;object-fit:{"contain;background:#fff" if "concept" in img else "cover"};border-radius:6px">' if img else f'<div class="ph" style="flex:1 1 420px;height:400px;border-radius:6px">{alt}</div>'
     text = f"""<div style="flex:1 1 420px"><p class="k" style="color:var(--{color})">{kicker}</p>
 <h2 class="d h2" style="margin-top:12px">{name}</h2>{"".join(f'<p class="soft" style="margin-top:18px">{p}</p>' for p in paras)}
 <p class="small mute" style="margin-top:18px"><b style="color:var(--ink)">2026:</b> {season}</p>
@@ -179,7 +179,7 @@ page("team.html", "The team | Jacks & Jokers Garage",
 {bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Black Fox body notchback sliding past in a blur",
      ["The team's lead mechanic, fabricator and parts designer, and the founder of Stroup Performance. His notchback runs a turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
      "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True, link="dalton.html")}
-{bio("purple", "Widebody New Edge · 4.6", "Corey", "corey-concept-card.jpg", "Concept sketch of a widebody New Edge Mustang drift car",
+{bio("purple", "Widebody New Edge · 4.6", "Corey", "corey-concept.jpg", "Concept study sheet of a widebody New Edge Mustang drift car",
      [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}"],
      "GRIDLIFE Watkins Glen, Carlisle Ford Nationals, Holley Ford Fest", link="corey.html")}
 <section class="sec" style="padding-top:72px"><div class="wrap"><div class="row panel" style="align-items:center">
