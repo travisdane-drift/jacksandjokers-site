@@ -174,7 +174,7 @@ page("team.html", "The team | Jacks & Jokers Garage",
 <p class="lead" style="margin-top:24px">Jacks &amp; Jokers is three drivers and one camera guy who build, wire, tune and fix every car themselves. No shop bill, no hired crew, no hotel. Just Mustangs, a lot of tires and people who like each other.</p>
 </div></section>
 {bio("pink", "The My Little Pony car", "Travis", "mlp-side.jpg", "The My Little Pony car at full lock with smoke pouring off the rear tires",
-     ["An electrician by trade who wired his own race car and then made it look like a cartoon pony. Kids line up for photos with it at every event, which is the whole point."],
+     ["Travis started Jacks &amp; Jokers in 2009 building trucks, off-roaders and more than 100 caf&eacute; racers. He is an electrician by trade who pulled a 2003 Mustang GT out of a junkyard, put a Coyote in it and made it look like a cartoon pony. Kids line up for photos with it at every event, which is the whole point."],
      "GRIDLIFE CMP, Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", link="travis.html")}
 {bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Black Fox body notchback sliding past in a blur",
      ["The team's lead mechanic, fabricator and parts designer, and the founder of Stroup Performance. His notchback runs a turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
@@ -389,13 +389,33 @@ O = {"travis": ("travis.html", "pink", "Travis", "The My Little Pony car"), "dal
 SPEC_KEYS = ["Chassis", "Engine", "Power", "Engine management", "Transmission", "Rear end", "Front suspension", "Rear suspension", "Steering angle", "Wheels", "Tires", "Cage and safety", "Fuel system", "Built by"]
 spec = lambda known: [(k, known.get(k, T("from the car questionnaire"))) for k in SPEC_KEYS]
 
-driver("travis", "pink", "Travis", "The My Little Pony car", "Pink, loud and usually surrounded by kids who want a photo.",
+driver("travis", "pink", "Travis", "The My Little Pony car", "Travis Dane Uhl, No. 813. Started Jacks &amp; Jokers in 2009 and has been building things with engines ever since.",
        "mlp-smoke.jpg", "The My Little Pony car drifting past with a wall of tire smoke behind it",
-       [("Hometown", T("hometown")), ("Day job", "Electrician by trade"), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", "@mylittleponycar")],
-       blank_story("Travis"), None,
-       spec({"Chassis": "New Edge Mustang", "Rear suspension": "Cobra independent rear suspension, going in over winter 2026–27", "Built by": "Travis, in the Jacks &amp; Jokers garage"}),
+       [("Hometown", "Butler, PA"), ("Day job", "Electrician"), ("Car number", "813"), ("Drifting since", "2022"), ("First event", "ClubLoose at Pitt Race"), ("Licence", "GRIDLIFE competition"),
+        ("Favourite track", "Lake Erie Speedway"), ("Favourite corner", "Turn 9, Watkins Glen"), ("Instagram", "@mylittleponycar")],
+       [("How I got into drifting", "I started at the skatepark, moved into motocross and eventually found a home in rallycross. Once we had kids I had to slow down, so I signed up for a drift event because it was close and accessible. I haven't stopped since."),
+        ("Why this Mustang", "Mustangs were my dad's favorite car, so by default they were mine. This is the first Mustang I ever owned. I bought it at an insurance auction after it had been sitting in a junkyard, fixed it up, and drifted it because it was the car I had for that first event. I'm glad I did."),
+        ("How Jacks &amp; Jokers started", "I started Jacks &amp; Jokers way back in 2009. At first it was older trucks and off-road builds, but the real claim to fame was caf&eacute; racers. I've built over 100 motorcycles under the name, and probably as many cars by now."),
+        ("My job on the team", "I run operations and production for the team and the shop."),
+        ("Best moment in the seat", "Beech Bend, in a three-car train with Hunter Hobbs and Eric Kananowicz. All of us tucked in and throwing smoke, and all three of us tapping the wall on the way out."),
+        ("Worst day at the track", "Engine trouble kept me parked at GRIDLIFE Pitt Race during the full-course session. I didn't know it then, but it turned out to be my last chance to drive that track. It taught me that reliability is how you get the most time on track."),
+        ("What I'm chasing in 2027", "I can't wait to get back to the GRIDLIFE tracks. I was a rookie last year and every event was my first time there, so this year I get to show up knowing the place and really drive. I'm also excited, and a little nervous, for my first season in the Great Lakes Pro-Am."),
+        ("For the kid at the fence", "Motorsport should be two things: fun and accessible. I do this because it's an absolute blast and I'm always smiling. I want everyone who sees me out there to go get a car together and get on track too."),
+        ("What a partner gets from me", "I am fiercely loyal. I'm always looking for a chance to tell people about our partners, teach them about the products and work the partner's goals into our program. We spend a lot of time one on one with people we meet, helping them get on track with technical info, product recommendations and sometimes showing up to help with the work."),
+        ("Who I want to thank", "My wife, Courtney. She spends her summers supporting me, driving all over the country with our two kids.")],
+       None,
+       [("Chassis", "2003 Ford Mustang GT"), ("Engine", "Gen 1 5.0 L Coyote, naturally aspirated"), ("Power", "About 410 hp (estimate)"), ("Engine management", "Factory ECU on HP Tuners, tuned by JemSport"),
+        ("Exhaust", "BBK long-tube headers and crossover"), ("Cooling", "Mishimoto radiator, Derale fan"), ("Fuel", "93 octane. Radium fuel cell, Walbro 450 lph pumps"),
+        ("Transmission", "TR-3650 with a McLeod Street clutch"), ("Rear end", "Ford 8.8, welded, 4.10 gears. Factory axles and driveshaft"), ("Suspension", "Feal 441+ coilovers, front and rear"),
+        ("Angle kit and handbrake", "Synergy Race Development"), ("Brakes", "Factory"), ("Wheels", "Enkei PF01, 18x9 all round"), ("Tires", "Falken Azenis 235/45R18 front, Kenda Vezda 255/35R18 rear. About 12 rears a weekend"),
+        ("Body and aero", "Battle Aero chassis wing, Synergy Race Development overfenders"), ("Livery", "Pink and purple with Rainbow Dash, by Sean Woitas at Digital Designs and Graphics"),
+        ("Cage", "FD-spec with ladder door bars, from Cage Kits"), ("Cockpit", "OMP seats, RaceQuip harnesses, Sparco wheel on an NRG quick release, digital CAN display"),
+        ("Weight", "2,900 lb"), ("Passenger seat", "Yes. Ride-alongs welcome"), ("This winter", "Cobra independent rear suspension"), ("Built by", "Travis. All of it"),
+        ("Favourite thing", "The wrap, obviously"), ("Would recommend", "Synergy Race Development, Cage Kits, Feal, Radium, PBH Performance, JemSport")],
        ["GRIDLIFE CMP", "GRIDLIFE Gingerman", "GRIDLIFE Watkins Glen", "GRIDLIFE Lime Rock Park", "Carlisle Ford Nationals", "Holley Ford Fest"],
-       blank_quick,
+       [("Pre-run ritual", "Quick left-right on the wheel and a double tap of the handbrake"), ("Song in the pits", "&ldquo;Pink Pony Club&rdquo;"), ("Track-day food", "Hot dawgs. All day, every day"),
+        ("Most-broken part", "Power steering pump"), ("Dream tandem partner", "Adam Heishman"), ("If not a Mustang", "An 86 chassis"), ("Can't live without in the van", "AC"),
+        ("Most likely to hit a cone", "Me"), ("Driving in three words", "Drive hard always"), ("Unlimited parts budget", "Link ECU and a supercharger")],
        [("mlp-side.jpg", "The My Little Pony car side-on at full lock"), ("mlp-pan.jpg", "The car mid-slide on the oval"), ("mlp-paddock.jpg", "The car parked in the paddock, showing the livery"), ("mlp-front.jpg", "The car from the front, pink with a carbon hood"), ("tandem-night-1.jpg", "Chasing the Fox body through smoke at night"), ("team-dusk.jpg", "Both cars at dusk with underglow lit")],
        "@mylittleponycar", [O["dalton"], O["corey"]])
 
