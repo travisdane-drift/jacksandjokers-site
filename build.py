@@ -313,7 +313,7 @@ page("partners.html", "Partner with us | Jacks & Jokers Garage",
 <div style="flex:1 1 360px"><p class="k">Start here</p><h2 class="d h2" style="margin-top:14px">Build your partnership.</h2>
 <p class="soft" style="margin-top:22px;max-width:440px">Pick what matters to you. A real person on the team reads every one of these and comes back with ideas, not a rate card.</p></div>
 <form class="form" style="flex:1 1 440px" name="partnership" method="POST" data-netlify="true" netlify-honeypot="website" data-inquiry>
-<input type="hidden" name="form-name" value="partnership"><input type="hidden" name="goals" value="">
+<input type="hidden" name="form-name" value="partnership"><input type="hidden" name="subject" value="New partnership inquiry from the website (%{{submissionId}})"><input type="hidden" name="goals" value="">
 <p hidden><label>Leave this empty <input name="website"></label></p>
 <div><p class="k" style="margin-bottom:10px" id="goals-l">What are you after? Pick any.</p>
 <div class="row chips" data-goals role="group" aria-labelledby="goals-l">{"".join(f'<button class="chip" style="font-weight:600" type="button" aria-pressed="false">{g}</button>' for g in GOALS)}</div></div>
