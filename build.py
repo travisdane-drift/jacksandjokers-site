@@ -242,7 +242,7 @@ BROADCAST = [
    ("Travis, Carousel", "a8C1vR99ywM?t=27207", 0), ("Travis, Turn 9", "a8C1vR99ywM?t=27280", 0), ("Dalton, Turn 7", "z8tM-wdWCH4?t=7668", 0), ("Dalton and Faruk, Turns 8–9", "z8tM-wdWCH4?t=7692", 0),
    ("Travis, Bus Stop", "z8tM-wdWCH4?t=7770", 0), ("Travis, Turn 8", "z8tM-wdWCH4?t=7852", 1), ("Dalton and Travis, Turns 8–9", "z8tM-wdWCH4?t=7862", 0), ("Dalton, camera car", "z8tM-wdWCH4?t=11680", 0)]),
  ("Lime Rock", [("Dalton and Travis, Turn 1", "L3ZaQwAnEw0?t=7682", 0), ("Dalton, Turns 1–2", "L3ZaQwAnEw0?t=8000", 0), ("Dalton and Travis, Turn 1", "L3ZaQwAnEw0?t=19943", 0), ("Travis shout-out", "L3ZaQwAnEw0?t=20201", 0),
-   ("Travis, Turn 1", "L3ZaQwAnEw0?t=20363", 0), ("Travis, Turn 2", "L3ZaQwAnEw0?t=21004", 0), ("Dalton and JTP, Turn 2", "L3ZaQwAnEw0?t=31396", 0), ("Dalton, Turn 5", "L3ZaQwAnEw0?t=31427", 0),
+   ("Travis, Turn 1", "L3ZaQwAnEw0?t=20363", 0), ("Travis, Turn 2", "L3ZaQwAnEw0?t=21004", 0), ("Dalton and Justin &ldquo;JTP&rdquo; Pawlak, Turn 2", "L3ZaQwAnEw0?t=31396", 0), ("Dalton, Turn 5", "L3ZaQwAnEw0?t=31427", 0),
    ("Travis, Turns 1–2", "ww9aPrlUUd0?t=24178", 1), ("Dalton, Turns 1–2", "ww9aPrlUUd0?t=24855", 0), ("Dalton, Turn 3", "ww9aPrlUUd0?t=24872", 0)]),
 ]
 TRI = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>'
