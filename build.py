@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""Builds the static pages. Run: python3 build.py  (writes *.html next to this file)."""
+import pathlib
+
+HERE = pathlib.Path(__file__).parent
+NAV = [("team.html", "Team"), ("schedule.html", "Schedule"), ("media.html", "Media"),
+       ("index.html#ride", "Ride Along"), ("https://slidestarapparel.com", "Shop"), ("partners.html", "Partners")]
+PLAY = '<span class="play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span>'
+
+
+def T(text):
+    """Marks a detail that still needs the team's input."""
+    return f'<span class="todo">[{text}]</span>'
+
+
+def page(fname, title, desc, body, hero=False):
+    links = "".join(
+        f'<a href="{h}"{" class=quiet" if l == "Partners" and h != fname else ""}{" aria-current=page" if h == fname else ""}>{l}</a>'
+        for h, l in NAV)
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="img/tandem.jpg">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-head">
+<div class="wrap">
+<a class="logo" href="index.html"><img src="img/logo.svg" alt="Jacks and Jokers Garage" width="198" height="58"></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Main">{links}</nav>
+</div>
+</header>
+<main>
+{body}
+</main>
+<footer class="site-foot">
+<div class="wrap">
+<img src="img/logo.svg" alt="Jacks and Jokers Garage" width="218" height="64">
+<div class="row" style="gap:8px 22px">
+<a href="https://instagram.com/jacksandjokersgarage">@jacksandjokersgarage</a>
+<a href="https://instagram.com/mylittleponycar">@mylittleponycar</a>
+<a href="https://instagram.com/stroup_performance">@stroup_performance</a>
+<a href="https://slidestarapparel.com">Shop Slide Star</a>
+<a href="partners.html">Partners</a>
+</div>
+<p>No cars were treated gently in the making of this website.</p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
+"""
+    (HERE / fname).write_text(html, encoding="utf-8")
+
+
+DRIVERS = f"""
+<article class="card" style="--c:var(--pink)"><img src="img/mlp.jpg" alt="Pink My Little Pony Mustang on track" loading="lazy">
+<div class="body"><p class="k">The My Little Pony car</p><h3 class="d h3" style="margin-top:8px">Travis</h3>
+<p class="small soft" style="margin-top:12px">Pink, loud and usually surrounded by kids who want a photo. It makes strangers smile right before it makes them cover their ears.</p></div></article>
+<article class="card" style="--c:var(--blue)"><img src="img/foxerie.jpg" alt="Black Fox body Mustang drifting in front of a crowd" loading="lazy">
+<div class="body"><p class="k">EcoBoost Fox body</p><h3 class="d h3" style="margin-top:8px">Dalton</h3>
+<p class="small soft" style="margin-top:12px">Four cylinders, one turbo and a habit of ending up on the broadcast. {T("one line from Dalton")}</p></div></article>
+<article class="card" style="--c:var(--purple)"><div class="ph">{T("photo of Corey's New Edge")}</div>
+<div class="body"><p class="k">Widebody New Edge · 4.6</p><h3 class="d h3" style="margin-top:8px">Corey</h3>
+<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. {T("one line from Corey")}</p></div></article>
+"""
+
+NUMS = """
+<div class="wrap row nums">
+<div><b class="d pink">36</b><p class="k" style="margin-top:6px">Times on the GRIDLIFE<br>broadcast in 2026</p></div>
+<div><b class="d blue">13</b><p class="k" style="margin-top:6px">Weekends on the<br>2027 calendar</p></div>
+<div><b class="d teal">3</b><p class="k" style="margin-top:6px">Mustangs built in<br>our own garage</p></div>
+<div><b class="d purple">0</b><p class="k" style="margin-top:6px">Hotel rooms booked.<br>The van is fine.</p></div>
+</div>"""
+
+PARTNER_STRIP = """
+<section id="partners"><div class="wrap" style="padding-top:72px;padding-bottom:40px">
+<div class="row rule" style="gap:24px 56px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px"><p class="k">Partners</p>
+<p class="d" style="font-size:clamp(34px,3.8vw,52px);font-weight:800;margin-top:12px">There is still room on the cars for 2027.</p>
+<p class="small soft" style="margin-top:12px;max-width:520px">We build every partnership around what you need, from a decal to a full day at the track for your people.</p></div>
+<a class="btn sm" href="partners.html">Partner with us</a>
+</div></div></section>"""
+
+# ---------------------------------------------------------------- Home
+page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
+     "Three drivers, three Mustangs. Schedule, media and free ride-alongs from the Jacks & Jokers drift team.", f"""
+<section class="hero">
+<img src="img/tandem.jpg" alt="Two team Mustangs drifting door to door in front of a full grandstand">
+<div class="wrap">
+<p class="k" style="color:var(--ink)">All-Mustang drift team</p>
+<h1 class="d h1 big" style="margin-top:18px">Build. <span class="pink">Drift.<br>Destroy. Repeat.</span></h1>
+<div class="row hero-foot">
+<div class="row" style="gap:14px"><a class="btn primary" href="schedule.html">See the 2027 schedule</a><a class="btn" href="#ride">Ride along for free</a></div>
+<a class="count" href="schedule.html" data-countdown><b class="d blue" data-days>–</b>
+<span><span class="k" style="display:block">Days until we slide again</span><span style="display:block;font-weight:700;margin-top:4px" data-next></span></span></a>
+</div></div>
+</section>
+
+<section class="sec" id="team"><div class="wrap">
+<div class="row split"><div><p class="k">The team</p><h2 class="d h2" style="margin-top:14px">Three drivers.<br>Three ponies.</h2></div>
+<p class="soft">Every car here is built, wired, tuned and fixed by the people who drive it. We mount our own tires, sleep in the van and film the whole thing, because half the fun is watching it back.</p></div>
+<div class="row cards">{DRIVERS}</div>
+<p class="small mute" style="margin-top:24px">And Adam, who is behind the camera for all of it and is the reason any of us look good. <a href="team.html" style="font-weight:700">Meet the team</a></p>
+</div></section>
+
+<section class="sec" id="latest"><div class="wrap">
+<div class="row" style="gap:20px;justify-content:space-between;align-items:flex-end">
+<div><p class="k">News and media</p><h2 class="d h2" style="margin-top:14px">Fresh off the trailer.</h2></div>
+<a href="media.html" class="mute" style="font-weight:600;padding:12px 0">All photos and video</a></div>
+<div class="row grid" style="margin-top:44px">
+<a class="feature" href="media.html" style="flex:2 1 480px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">{PLAY}
+<span class="cap"><span class="k" style="display:block;color:var(--ink)">Race Fuel Recap · Watkins Glen</span>
+<span class="d" style="display:block;font-size:38px;font-weight:800;margin-top:8px">On the broadcast 20 times in one weekend</span></span></a>
+<div class="news" style="flex:1 1 300px">
+<div><span class="k blue">Schedule</span><b>The 2027 calendar is set: five GRIDLIFE rounds, Pro-Am and a summer at Lake Erie</b></div>
+<div><span class="k pink">Build log</span><b>The MLP car gets a Cobra IRS this winter</b></div>
+<div><span class="k purple">Build log</span><b>Corey’s New Edge goes under the knife for its Pro-Am safety build</b></div>
+</div></div>
+<div class="row grid strip" style="margin-top:16px">
+<img src="img/foxbw.jpg" alt="Black and white shot of a Mustang drifting past empty grandstands" loading="lazy">
+<img src="img/foxcone.jpg" alt="Fox body Mustang sliding past a cone with a second car behind in smoke" loading="lazy">
+<img src="img/foxerie.jpg" alt="Fox body Mustang drifting in front of a packed grandstand" loading="lazy">
+</div></div></section>
+
+<section style="padding:80px 0 24px">{NUMS}</section>
+
+<section class="sec" id="schedule" style="padding-top:80px"><div class="wrap">
+<div class="row" style="gap:20px;justify-content:space-between;align-items:flex-end">
+<div><p class="k">2027 season</p><h2 class="d h2" style="margin-top:14px">Come find us.</h2></div>
+<a href="schedule.html" class="mute" style="font-weight:600;padding:12px 0">Full schedule, including Lake Erie</a></div>
+<div class="events" data-events="short"></div>
+</div></section>
+
+<section class="sec" id="ride" style="padding-top:80px"><div class="wrap"><div class="row panel">
+<div style="flex:1 1 360px"><p class="k teal">Always free</p><h2 class="d h2" style="margin-top:14px">Ride shotgun.</h2>
+<p class="soft" style="margin-top:22px;max-width:460px">Every car on the team has a passenger seat, and at GRIDLIFE and Lake Erie grassroots weekends we fill them with whoever asks nicely. It costs nothing and you will not stop grinning for a day.</p></div>
+<div style="flex:1 1 360px;align-self:center">
+<p class="d" style="font-size:34px;font-weight:800">Sign-ups open before the season starts.</p>
+<p class="small soft" style="margin-top:12px">You will be able to pick your event, car and time right here, and we will text you when you are up. Until then, follow along and we will shout when booking opens.</p>
+<a class="btn sm" style="margin-top:22px" href="https://instagram.com/jacksandjokersgarage">Follow @jacksandjokersgarage</a></div>
+</div></div></section>
+{PARTNER_STRIP}
+""")
+
+# ---------------------------------------------------------------- Team
+def bio(color, kicker, name, img, alt, paras, season, flip=False):
+    pic = f'<img src="img/{img}" alt="{alt}" loading="lazy" style="flex:1 1 420px;min-width:0;height:400px;object-fit:cover;border-radius:6px">' if img else f'<div class="ph" style="flex:1 1 420px;height:400px;border-radius:6px">{alt}</div>'
+    text = f"""<div style="flex:1 1 420px"><p class="k" style="color:var(--{color})">{kicker}</p>
+<h2 class="d h2" style="margin-top:12px">{name}</h2>{"".join(f'<p class="soft" style="margin-top:18px">{p}</p>' for p in paras)}
+<p class="small mute" style="margin-top:18px"><b style="color:var(--ink)">2026:</b> {season}</p></div>"""
+    return f'<section class="sec" style="padding-top:72px"><div class="wrap row" style="gap:40px 64px;align-items:center{";flex-direction:row-reverse" if flip else ""}">{pic}{text}</div></section>'
+
+
+page("team.html", "The team | Jacks & Jokers Garage",
+     "Meet Travis, Dalton, Corey and Adam: three drivers, three Mustangs and the one behind the camera.", f"""
+<section><div class="wrap" style="padding-top:64px">
+<p class="k">The team</p>
+<h1 class="d h1" style="margin-top:16px">We do the work. <span class="pink">Then we do donuts.</span></h1>
+<p class="lead" style="margin-top:24px">Jacks &amp; Jokers is three drivers and one camera guy who build, wire, tune and fix every car themselves. No shop bill, no hired crew, no hotel. Just Mustangs, a lot of tires and people who like each other.</p>
+</div></section>
+{bio("pink", "The My Little Pony car", "Travis", "mlp.jpg", "Pink My Little Pony Mustang on track",
+     ["An electrician by trade who wired his own race car and then made it look like a cartoon pony. Kids line up for photos with it at every event, which is the whole point.",
+      f"This winter the car gets a Cobra independent rear suspension. {T('engine and key specs')}"],
+     "GRIDLIFE CMP, Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest")}
+{bio("blue", "EcoBoost Fox body", "Dalton", "foxcone.jpg", "Black Fox body Mustang sliding past a cone",
+     [f"A Fox body with a turbo four-cylinder where the V8 is supposed to be, and a knack for being on screen whenever the broadcast cuts to drift. {T('Dalton bio: how he started, day job')}",
+      f"{T('key specs')}"],
+     "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True)}
+{bio("purple", "Widebody New Edge · 4.6", "Corey", "", T("photo of Corey's New Edge"),
+     [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}",
+      f"{T('key specs')}"],
+     "GRIDLIFE Watkins Glen, Carlisle Ford Nationals, Holley Ford Fest")}
+<section class="sec" style="padding-top:72px"><div class="wrap"><div class="row panel" style="align-items:center">
+<div style="flex:1 1 420px"><p class="k teal">Behind the camera</p><h2 class="d h2" style="margin-top:12px">Adam</h2>
+<p class="soft" style="margin-top:18px">Adam runs the cameras all weekend. The drivers all film and edit too, which is how a three-car team puts out content like a much bigger one. {T('Adam bio')}</p></div>
+<a class="btn sm" href="media.html">See the work</a>
+</div></div></section>
+<section style="padding:56px 0 0">{NUMS}</section>
+{PARTNER_STRIP}
+""")
+
+# ---------------------------------------------------------------- Schedule
+page("schedule.html", "2027 schedule | Jacks & Jokers Garage",
+     "Where to find the Jacks & Jokers drift team in 2027: GRIDLIFE, Great Lakes Pro-Am and Lake Erie Speedway.", f"""
+<section><div class="wrap" style="padding-top:64px">
+<p class="k">2027 season</p>
+<h1 class="d h1" style="margin-top:16px">Come <span class="pink">find us.</span></h1>
+<p class="lead" style="margin-top:24px">Thirteen weekends, three series and a lot of time at Lake Erie Speedway. Dates marked TBD go up the day the series posts them.</p>
+<div class="row chips" style="margin-top:36px" data-filter="events" role="group" aria-label="Filter by series">
+<button class="chip" type="button" value="all" aria-pressed="true">Everything</button>
+<button class="chip" type="button" value="GRIDLIFE" aria-pressed="false">GRIDLIFE</button>
+<button class="chip" type="button" value="Pro-Am" aria-pressed="false">Pro-Am</button>
+<button class="chip" type="button" value="Grassroots" aria-pressed="false">Grassroots</button>
+</div>
+<div class="events" data-events="full" style="margin-top:28px"></div>
+<p class="small mute" style="margin-top:24px">Come say hi in the paddock. Look for the pink one.</p>
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap"><div class="row panel" style="align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px"><p class="k teal">Always free</p><p class="d h3" style="margin-top:10px">Ride-alongs at GRIDLIFE and grassroots weekends.</p>
+<p class="small soft" style="margin-top:12px">Booking opens before the season starts.</p></div>
+<a class="btn sm" href="index.html#ride">How it works</a></div></div></section>
+{PARTNER_STRIP}
+""")
+
+# ---------------------------------------------------------------- Media
+def tile(kind, color, img, alt, title):
+    return f"""<figure class="tile" data-kind="{kind}" style="margin:0;--c:var(--{color})"><img src="img/{img}" alt="{alt}" loading="lazy"><span class="tag">{kind}</span>
+<figcaption class="cap"><b style="display:block">{title}</b><span style="color:#C9C9D0">{T("event · photographer")}</span></figcaption></figure>"""
+
+
+TILES = "".join([
+    tile("Photo", "teal", "tandem.jpg", "Two Mustangs in tandem in front of a grandstand", "Tandem in front of a full house"),
+    tile("Photo", "teal", "foxbw.jpg", "Black and white shot of a Mustang drifting past grandstands", "Low sun, full lock"),
+    tile("Photo", "teal", "foxcone.jpg", "Fox body sliding past a cone with a second car in the smoke", "Cone, meet door"),
+    tile("Photo", "teal", "foxerie.jpg", "Fox body drifting in front of a crowd", "Full send, full stands"),
+    tile("Photo", "teal", "mlp.jpg", "Pink My Little Pony Mustang on track", "The MLP car doing MLP car things"),
+    tile("Photo", "teal", "foxpan.jpg", "Fox body mid-drift with tire smoke", "Sixty feet of smoke"),
+])
+
+page("media.html", "Media | Jacks & Jokers Garage",
+     "Photos, video and broadcast clips from the Jacks & Jokers drift team, shot and edited in-house.", f"""
+<section><div class="wrap" style="padding-top:64px">
+<p class="k">Media</p>
+<h1 class="d h1" style="margin-top:16px">Shot, cut and posted <span class="pink">by us.</span></h1>
+<p class="lead" style="margin-top:24px">Every weekend we come home with a few hundred gigabytes and a sunburn. The video is all ours. The photos are ours and the event photographers', credited on every shot.</p>
+</div></section>
+<section><div class="wrap" style="padding-top:40px">
+<div class="feature" style="min-height:520px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke">{PLAY}
+<div class="cap"><p class="k" style="color:var(--ink)">Latest episode · Race Fuel Recap</p>
+<p class="d" style="font-size:clamp(34px,4vw,56px);margin-top:8px">GRIDLIFE Watkins Glen</p>
+<p class="small soft" style="margin-top:8px">Three cars, one very fast carousel and a camera car that worked harder than anyone. {T("YouTube link")}</p></div></div>
+</div></section>
+<section><div class="wrap" style="padding-top:56px">
+<div class="row chips" data-filter="media" role="group" aria-label="Filter media">
+<button class="chip" type="button" value="all" aria-pressed="true">Everything</button>
+<button class="chip" type="button" value="Photo" aria-pressed="false">Photos</button>
+<button class="chip" type="button" value="Video" aria-pressed="false">Video</button>
+<button class="chip" type="button" value="Broadcast" aria-pressed="false">Broadcast clips</button>
+</div>
+<div class="row grid" style="margin-top:28px">{TILES}</div>
+<p class="small mute" style="margin-top:24px">Showing <span data-media-count>6</span>. More goes up after every event.</p>
+</div></section>
+<section class="sec" style="padding-top:64px"><div class="wrap"><div class="row" style="gap:20px">
+<div class="card" style="--c:var(--blue);flex:1 1 380px"><div class="body" style="padding:32px"><p class="k">Press and promoters</p>
+<p class="d h3" style="margin-top:10px">Need photos or logos?</p>
+<p class="small soft" style="margin-top:12px">Logos, driver bios, car specs and approved photos are available on request. Use them, tag us and credit the photographer.</p>
+<a class="btn sm" style="margin-top:20px" href="partners.html#build">Ask for the press kit</a></div></div>
+<div class="card" style="--c:var(--pink);flex:1 1 380px"><div class="body" style="padding:32px"><p class="k">Partners</p>
+<p class="d h3" style="margin-top:10px">Want this for your brand?</p>
+<p class="small soft" style="margin-top:12px">Our partners get their own library after every event, full resolution and ready to post. It is the same crew you are looking at here.</p>
+<a class="btn sm" style="margin-top:20px" href="partners.html">How partnerships work</a></div></div>
+</div></div></section>
+""")
+
+# ---------------------------------------------------------------- Partners
+GOALS = ["Get our name seen", "A track day for clients or staff", "Photos and video we can use",
+         "Reach people near one event", "Recruiting", "Family and community", "Show our product working"]
+page("partners.html", "Partner with us | Jacks & Jokers Garage",
+     "Put your brand on three Mustangs, in the content and in front of the crowd. Partnerships built around what you need.", f"""
+<section><div class="wrap row" style="gap:40px 64px;align-items:center;padding-top:56px;padding-bottom:72px">
+<div style="flex:1 1 480px"><p class="k">Partner with Jacks &amp; Jokers</p>
+<h1 class="d h1" style="margin-top:16px">Your brand, <span class="pink">sideways,</span> in front of a crowd.</h1>
+<p class="lead" style="margin-top:26px">We are three drivers and a media crew. We put your name on the cars, in the content and in front of the people at the fence, then we hand you the footage.</p>
+<div class="row" style="gap:14px;margin-top:34px"><a class="btn primary" href="#build">Build your partnership</a></div></div>
+<img src="img/tandem.jpg" alt="Two team Mustangs drifting door to door in front of a full grandstand" style="flex:1 1 420px;min-width:0;height:440px;object-fit:cover;border-radius:6px">
+</div></section>
+<section style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0">
+<div class="wrap row nums">
+<div><b class="d pink">36</b><p class="k" style="margin-top:6px">Times on the GRIDLIFE<br>broadcast in 2026</p></div>
+<div><b class="d blue">13</b><p class="k" style="margin-top:6px">Event weekends<br>in 2027</p></div>
+<div><b class="d teal">3</b><p class="k" style="margin-top:6px">Cars, each with a<br>passenger seat</p></div>
+<div><b class="d purple">0</b><p class="k" style="margin-top:6px">Outside crews. We film<br>and edit it ourselves</p></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<p class="k">How it works</p><h2 class="d h2" style="margin-top:14px;max-width:900px">No menu. We build it around you.</h2>
+<p class="soft" style="max-width:620px;margin-top:22px">Tell us what you are trying to get done and we shape the cars, the content and the weekends to fit. Most partnerships start from one of these.</p>
+<div class="row cards" style="margin-top:48px">
+<article class="card" style="--c:var(--pink)"><div class="body"><p class="k">All season</p><h3 class="d h3" style="margin-top:10px">Season partner</h3>
+<p class="small soft" style="margin-top:14px">Your logo on one car or all three for every weekend on the calendar, in every recap we publish, and a library of photos and clips that is yours to use.</p></div></article>
+<article class="card" style="--c:var(--blue)"><div class="body"><p class="k">One weekend</p><h3 class="d h3" style="margin-top:10px">Event partner</h3>
+<p class="small soft" style="margin-top:14px">Own a single GRIDLIFE or Pro-Am weekend near your customers. Prominent logo placement, callouts in all of that weekend's media, event shirts and a cookout with the drivers for up to 15 guests.</p></div></article>
+<article class="card" style="--c:var(--purple)"><div class="body"><p class="k">Product and support</p><h3 class="d h3" style="margin-top:10px">Technical partner</h3>
+<p class="small soft" style="margin-top:14px">Tires, safety gear, transport or parts. We run it hard all season, show it working on camera and tell people honestly how it held up.</p></div></article>
+</div></div></section>
+<section style="padding-top:64px"><div class="wrap"><div class="row" style="background:var(--panel);border-radius:8px;overflow:hidden">
+<img src="img/foxerie.jpg" alt="Fox body Mustang drifting in front of a packed grandstand" loading="lazy" style="flex:1 1 420px;min-width:0;min-height:380px;object-fit:cover">
+<div style="flex:1 1 420px;padding:48px 40px"><p class="k teal">The part people remember</p>
+<h2 class="d" style="font-size:clamp(40px,4.6vw,68px);margin-top:14px">Bring your people to the track.</h2>
+<p class="soft" style="margin-top:20px">Your customers, your crew or your best clients spend the day in our paddock. They meet the drivers, eat with us, and ride in the passenger seat while we do what we do. Nobody forgets their first ride-along, and they will remember who took them.</p>
+<a class="btn sm" style="margin-top:24px" href="#build">Plan a track day</a></div>
+</div></div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap row" style="gap:32px 64px;align-items:center">
+<div style="flex:1 1 380px"><p class="k">Proof</p><h2 class="d" style="font-size:clamp(40px,4.6vw,68px);margin-top:14px">We already do this for ourselves.</h2>
+<p class="soft" style="margin-top:20px">Every video on this site was shot, cut and published by the team. At GRIDLIFE Watkins Glen in 2026 the cars were on the broadcast 20 times in one weekend.</p>
+<a href="media.html" style="display:inline-block;margin-top:22px;font-weight:700;padding:12px 0">See the media library</a></div>
+<img src="img/foxbw.jpg" alt="Black and white shot of a Mustang drifting past grandstands" loading="lazy" style="flex:1 1 420px;min-width:0;height:320px;object-fit:cover;border-radius:6px">
+</div></section>
+<section class="sec" id="build" style="padding-top:80px"><div class="wrap"><div class="row" style="gap:40px 64px">
+<div style="flex:1 1 360px"><p class="k">Start here</p><h2 class="d h2" style="margin-top:14px">Build your partnership.</h2>
+<p class="soft" style="margin-top:22px;max-width:440px">Pick what matters to you. A real person on the team reads every one of these and comes back with ideas, not a rate card.</p></div>
+<form class="form" style="flex:1 1 440px" name="partnership" method="POST" data-netlify="true" netlify-honeypot="website" data-inquiry>
+<input type="hidden" name="form-name" value="partnership"><input type="hidden" name="goals" value="">
+<p hidden><label>Leave this empty <input name="website"></label></p>
+<div><p class="k" style="margin-bottom:10px" id="goals-l">What are you after? Pick any.</p>
+<div class="row chips" data-goals role="group" aria-labelledby="goals-l">{"".join(f'<button class="chip" style="font-weight:600" type="button" aria-pressed="false">{g}</button>' for g in GOALS)}</div></div>
+<div class="row" style="gap:16px"><div style="flex:1 1 200px"><label class="k" for="nm">Your name</label><input class="field" id="nm" name="name" autocomplete="name" required></div>
+<div style="flex:1 1 200px"><label class="k" for="co">Company</label><input class="field" id="co" name="company" autocomplete="organization"></div></div>
+<div><label class="k" for="em">Email</label><input class="field" id="em" name="email" type="email" autocomplete="email" required></div>
+<div><label class="k" for="ms">Anything else we should know</label><textarea class="field" id="ms" name="message" rows="4"></textarea></div>
+<button class="btn primary" type="submit" style="align-self:flex-start">Send it</button>
+<p data-form-msg role="status" hidden></p>
+</form></div></div></section>
+""")
+
+# ---------------------------------------------------------------- 404
+page("404.html", "Off track | Jacks & Jokers Garage", "That page is not here.", """
+<section><div class="wrap" style="padding-top:96px;padding-bottom:96px">
+<p class="k">404</p><h1 class="d h1" style="margin-top:16px">We spun. <span class="pink">Our fault.</span></h1>
+<p class="lead" style="margin-top:24px">That page is not here. It may have gone off at turn one. Nobody is hurt.</p>
+<a class="btn primary" style="margin-top:32px" href="index.html">Back to the paddock</a>
+</div></section>""")
+print("built")
