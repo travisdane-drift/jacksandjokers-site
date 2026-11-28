@@ -421,6 +421,58 @@ driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the
        ["GRIDLIFE Watkins Glen", "Carlisle Ford Nationals", "Holley Ford Fest"],
        blank_quick, [], "@jacksandjokersgarage", [O["travis"], O["dalton"]])
 
+# ---------------------------------------------------------------- Driver questionnaire (unlisted)
+def slug(t):
+    return "".join(ch if ch.isalnum() else "_" for ch in t.lower()).strip("_")[:60]
+
+def fields(prefix, items, long=False):
+    out = []
+    for label in items:
+        n = f"{prefix}_{slug(label)}"
+        ctl = f'<textarea class="field" id="{n}" name="{n}" rows="4"></textarea>' if long else f'<input class="field" id="{n}" name="{n}">'
+        out.append(f'<div><label class="k" for="{n}" style="letter-spacing:.06em;text-transform:none;font-size:15px;color:var(--ink)">{label}</label>{ctl}</div>')
+    return "".join(out)
+
+def block(color, kicker, title, note, inner):
+    return f'<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:20px"><legend style="padding:0 0 14px"><span class="k {color}">{kicker}</span><span class="d" style="display:block;font-size:40px;font-weight:800;margin-top:8px">{title}</span><span class="small mute" style="display:block;margin-top:8px">{note}</span></legend>{inner}</fieldset>'
+
+QF_BASICS = ["Name as you want it shown", "Nickname, if people actually use it", "Hometown", "Day job", "Car number", "Year you started drifting", "First event you ever drove", "Licences held (GRIDLIFE, others)", "Favourite track", "Favourite corner anywhere", "Instagram handle to show", "Other links (YouTube, TikTok)"]
+QF_STORY = ["How did you get into drifting?", "Why a Mustang, and why this one?", "How did you end up on Jacks & Jokers?", "What is your job on the team besides driving?", "Best moment behind the wheel so far?", "Worst day at the track, and what did it teach you?", "What are you chasing in 2027?", "What do you want a kid at the fence to take home from watching you?", "What should a company know about working with you?", "Who do you want to thank?"]
+QF_2026 = ["Events driven in 2026", "Grassroots events in 2026", "Results, awards or call-outs worth listing", "Proudest clip or photo (link or file name)"]
+QF_QUICK = ["Pre-run ritual", "Song playing in the pits", "Track-day food of choice", "Part you have broken the most", "Dream tandem partner", "If it could not be a Mustang", "One thing in the van you cannot live without", "Teammate most likely to hit a cone", "Describe your driving in three words"]
+QF_CAR = [
+ ("Identity", ["Car name or nickname", "Year, model and trim", "Colour or livery, and who did it", "How long you have owned it, and how you got it", "What it was before it was a drift car", "Who built it, and who did what"]),
+ ("Engine and power", ["Engine", "Turbo, supercharger or naturally aspirated", "Power and torque, and whether dyno or estimate", "Engine management and who tunes it", "Fuel type and fuel system", "Cooling (radiator, oil cooler, fans)", "Exhaust"]),
+ ("Drivetrain", ["Transmission", "Clutch and flywheel", "Rear end, differential and gear ratio", "Axles and driveshaft"]),
+ ("Chassis and suspension", ["Front suspension and coilovers", "Rear suspension", "Steering angle kit", "Brakes", "Handbrake setup", "Weight, if known", "Body, aero and widebody"]),
+ ("Wheels and tires", ["Front wheels (brand, size)", "Rear wheels (brand, size)", "Front tire and size", "Rear tire and size", "Rear tires used in a typical weekend"]),
+ ("Safety and cockpit", ["Roll cage (who built it, spec)", "Seats and harnesses", "Steering wheel and quick release", "Dash and gauges", "Fire system or extinguisher", "Passenger seat fitted for ride-alongs?"]),
+ ("The story of the car", ["Favourite thing about it", "The thing that breaks most", "Biggest repair you have done at the track", "What is changing over winter 2026–27", "What you would do with an unlimited parts budget", "Brands on the car you would happily recommend"]),
+]
+car_html = "".join(block("blue", "About the car", t, "Brand and model where you know it. &ldquo;Stock&rdquo; and &ldquo;not sure&rdquo; are fine answers.", fields("car", items)) for t, items in QF_CAR)
+
+page("questionnaire.html", "Driver questionnaire | Jacks & Jokers Garage", "Driver and car questionnaire for the Jacks & Jokers team.", f"""
+<section><div class="wrap" style="padding-top:56px;max-width:820px">
+<p class="k">Team only</p>
+<h1 class="d h1" style="margin-top:16px">Tell us <span class="pink">everything.</span></h1>
+<p class="lead" style="margin-top:24px">This fills in your driver page on the website. Write it the way you would say it in the pits and it gets tidied up afterwards. Skip anything you do not know or do not want public.</p>
+<p class="small mute" style="margin-top:14px">Your answers save on this phone or computer as you type, so you can close the page and come back to it. Nothing goes on the site until Travis has read it.</p>
+<form class="form" style="margin-top:48px;gap:64px" name="driver-questionnaire" method="POST" data-netlify="true" netlify-honeypot="website" data-inquiry data-autosave="jj-driver-questionnaire" data-ok="Got it, thank you. You can send it again any time if you want to add or change something.">
+<input type="hidden" name="form-name" value="driver-questionnaire"><input type="hidden" name="subject" value="Driver questionnaire (%{{submissionId}})">
+<p hidden><label>Leave this empty <input name="website"></label></p>
+<div><label class="k" for="who" style="font-size:15px;color:var(--ink);text-transform:none;letter-spacing:.06em">Who is filling this in?</label>
+<select class="field" id="who" name="driver" required><option value="">Pick your name</option><option>Travis</option><option>Dalton</option><option>Corey</option></select></div>
+{block("pink", "Driver", "The basics", "These become the fact strip at the top of your page.", fields("me", QF_BASICS))}
+{block("pink", "Driver", "Your story", "A few sentences each.", fields("story", QF_STORY, long=True))}
+{block("pink", "Driver", "2026 results and highlights", "List what you drove and anything worth bragging about.", fields("y26", QF_2026, long=True))}
+{block("pink", "Driver", "Quick-fire", "One line each. These are the fun ones.", fields("quick", QF_QUICK))}
+{car_html}
+<div style="display:flex;flex-direction:column;gap:16px"><button class="btn primary" type="submit" style="align-self:flex-start">Send my answers</button>
+<p data-form-msg role="status" hidden></p></div>
+</form>
+</div></section>
+""")
+
 # ---------------------------------------------------------------- 404
 page("404.html", "Off track | Jacks & Jokers Garage", "That page is not here.", """
 <section><div class="wrap" style="padding-top:96px;padding-bottom:96px">

@@ -83,13 +83,25 @@
   });
 
   // Partnership inquiry form (Netlify Forms)
+  // Autosave long forms in this browser so they can be finished later
+  $$('form[data-autosave]').forEach(function (f) {
+    var key = f.getAttribute('data-autosave'), saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    $$('input:not([type=hidden]), textarea, select', f).forEach(function (el) { if (el.name && saved[el.name] != null) el.value = saved[el.name]; });
+    f.addEventListener('input', function () {
+      var data = {};
+      $$('input:not([type=hidden]), textarea, select', f).forEach(function (el) { if (el.name && el.name !== 'website') data[el.name] = el.value; });
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+    });
+  });
+
   var form = $('form[data-inquiry]');
   if (form) form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     var msg = $('[data-form-msg]'), btn = $('button[type=submit]', form);
     btn.disabled = true;
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); $$('[data-goals] button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); msg.className = 'note'; msg.textContent = 'Got it. One of us will be in touch within a couple of days. Probably from a trailer.'; })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); if (!form.hasAttribute('data-autosave')) form.reset(); $$('[data-goals] button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); msg.className = 'note'; msg.textContent = form.getAttribute('data-ok') || 'Got it. One of us will be in touch within a couple of days. Probably from a trailer.'; })
       .catch(function () { msg.className = 'note err'; msg.textContent = 'That did not send. Please try again, or message us on Instagram @jacksandjokersgarage.'; })
       .then(function () { msg.hidden = false; btn.disabled = false; });
   });
