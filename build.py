@@ -551,6 +551,33 @@ page("questionnaire.html", "Driver questionnaire | Jacks & Jokers Garage", "Driv
 </div></section>
 """)
 
+# ---------------------------------------------------------------- media questionnaire (Adam)
+AQ_BASICS = ["Name as you want it shown", "Nickname, if people actually use it", "Hometown", "Day job", "Title you want on the site (filmer, media lead, something better)", "Year you started shooting", "First drift event you ever shot", "Favourite track to shoot", "Favourite corner to stand at", "Instagram handle to show", "Other links (YouTube, portfolio)"]
+AQ_STORY = ["How did you get into photography and video?", "How did you end up on Jacks & Jokers?", "What does a race weekend look like for you, start to finish?", "What is your job on the team besides the camera?", "The shot you are proudest of, and the story behind it", "Worst day at the track, and what did it teach you?", "What makes drifting hard to shoot, and how do you get around it?", "What do you want someone to feel when they watch one of our videos?", "What are you chasing in 2027?", "What should a company know about the media they would get from this team?", "Who do you want to thank?"]
+AQ_GEAR = ["Main camera bodies", "Go-to lenses", "Drone", "Action and in-car cameras", "Gimbal or stabiliser", "Audio", "Editing software", "The one piece of gear you would save from a fire", "Next thing on the gear wish list"]
+AQ_2026 = ["Events you shot in 2026", "Rough numbers if you have them (videos posted, photos delivered, hours of footage)", "Your best work of 2026 (links or file names)", "Any of your work shared or reposted by GRIDLIFE, a brand or a bigger account", "How fast you usually turn a weekend around (same day clips, recap within a week, and so on)"]
+AQ_QUICK = ["Photo or video, if you had to pick", "Song you edit to", "Track-day food of choice", "Closest call with a car", "Driver who is easiest to shoot", "Driver who ruins the most shots", "Dream car to film", "Golden hour or night session", "Describe your style in three words"]
+
+page("questionnaire-adam.html", "Media questionnaire | Jacks & Jokers Garage", "Media questionnaire for the Jacks & Jokers team.", f"""
+<section><div class="wrap" style="padding-top:56px;max-width:820px">
+<p class="k">Team only</p>
+<h1 class="d h1" style="margin-top:16px">Your turn in front <span class="teal">of the lens.</span></h1>
+<p class="lead" style="margin-top:24px">This fills in your part of the Team page on the website. Write it the way you would say it in the pits and it gets tidied up afterwards. Skip anything you do not know or do not want public.</p>
+<p class="small mute" style="margin-top:14px">Your answers save on this phone or computer as you type, so you can close the page and come back to it. Nothing goes on the site until Travis has read it.</p>
+<form class="form" style="margin-top:48px;gap:64px" name="media-questionnaire" method="POST" data-netlify="true" netlify-honeypot="website" data-inquiry data-autosave="jj-media-questionnaire" data-ok="Got it, thank you. You can send it again any time if you want to add or change something.">
+<input type="hidden" name="form-name" value="media-questionnaire"><input type="hidden" name="subject" value="Media questionnaire (%{{submissionId}})">
+<p hidden><label>Leave this empty <input name="website"></label></p>
+{block("teal", "Behind the camera", "The basics", "These become the fact strip next to your name.", fields("me", AQ_BASICS))}
+{block("teal", "Behind the camera", "Your story", "A few sentences each.", fields("story", AQ_STORY, long=True))}
+{block("teal", "Behind the camera", "The kit", "Brand and model where you know it. Leave blank what you do not use.", fields("gear", AQ_GEAR))}
+{block("teal", "Behind the camera", "2026 work and highlights", "Anything worth bragging about. Rough numbers are fine.", fields("y26", AQ_2026, long=True))}
+{block("teal", "Behind the camera", "Quick-fire", "One line each. These are the fun ones.", fields("quick", AQ_QUICK))}
+<div style="display:flex;flex-direction:column;gap:16px"><button class="btn primary" type="submit" style="align-self:flex-start">Send my answers</button>
+<p data-form-msg role="status" hidden></p></div>
+</form>
+</div></section>
+""")
+
 # ---------------------------------------------------------------- 404
 page("404.html", "Off track | Jacks & Jokers Garage", "That page is not here.", """
 <section><div class="wrap" style="padding-top:96px;padding-bottom:96px">
