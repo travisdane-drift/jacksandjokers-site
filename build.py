@@ -60,6 +60,7 @@ def page(fname, title, desc, body, hero=False):
 <a href="https://instagram.com/jacksandjokersgarage">@jacksandjokersgarage</a>
 <a href="https://instagram.com/mylittleponycar">@mylittleponycar</a>
 <a href="https://instagram.com/stroup_performance">@stroup_performance</a>
+<a href="https://www.youtube.com/@racefuelonly">Race Fuel Only on YouTube</a>
 <a href="https://slidestarapparel.com">Shop Slide Star</a>
 <a href="partners.html">Partners</a>
 </div>
@@ -282,10 +283,10 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <p class="lead" style="margin-top:24px">Every weekend we come home with a few hundred gigabytes and a sunburn. The video is all ours. The photos are ours and the event photographers'.</p>
 </div></section>
 <section><div class="wrap" style="padding-top:40px">
-<div class="feature" style="min-height:520px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke">{PLAY}
-<div class="cap"><p class="k" style="color:var(--ink)">Latest episode · Race Fuel Recap</p>
+<a class="feature" href="https://www.youtube.com/@racefuelonly" target="_blank" rel="noopener" style="min-height:520px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke">{PLAY}
+<div class="cap"><p class="k" style="color:var(--ink)">Race Fuel Recap · Watch on Race Fuel Only</p>
 <p class="d" style="font-size:clamp(34px,4vw,56px);margin-top:8px">GRIDLIFE Watkins Glen</p>
-<p class="small soft" style="margin-top:8px">Three cars, one very fast carousel and a camera car that worked harder than anyone.</p></div></div>
+<p class="small soft" style="margin-top:8px">Three cars, one very fast carousel and a camera car that worked harder than anyone.</p></div></a>
 </div></section>
 <section><div class="wrap" style="padding-top:56px">
 <div class="row chips" data-filter="media" role="group" aria-label="Filter media">
