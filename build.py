@@ -251,7 +251,7 @@ BCAST_HTML = "".join(
     "".join(f'<li><a href="{B}{u}"{" class=pick" if pick else ""}>{label}{TRI}</a></li>' for label, u, pick in clips) +
     '</ul></details>' for ev, clips in BROADCAST)
 PICKS = [
- ("pink", "Watkins Glen", "Travis sends Turn 8", "The one we keep rewatching.", "z8tM-wdWCH4?t=7852"),
+ ("pink", "Watkins Glen", "Travis sends Turn 8", "The one we keep rewatching.", "z8tM-wdWCH4?t=7852", "clip-travis-turn8.jpg", "Broadcast frame of the My Little Pony car from behind, sideways in a cloud of tire smoke at Watkins Glen"),
  ("teal", "Watkins Glen", "Tandem with T-Pain", "Travis and Dalton share the track with a guest.", "a8C1vR99ywM?t=20601"),
  ("blue", "Watkins Glen", "Dalton and Faruk", "Door to door through the fast stuff.", "a8C1vR99ywM?t=6148"),
  ("pink", "Lime Rock", "Travis, Turns 1 and 2", "Linked, on camera, start to finish.", "ww9aPrlUUd0?t=24178"),
@@ -259,8 +259,9 @@ PICKS = [
  ("blue", "Lime Rock", "Dalton and JTP", "On track with Formula Drift winner Justin Pawlak.", "L3ZaQwAnEw0?t=31396"),
 ]
 PICKS_HTML = "".join(
-    f'<a href="{B}{u}" style="--c:var(--{c})"><span class="top"><span class="k" style="color:var(--{c})">{ev}</span><span class="go"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span></span><span><b>{t}</b><small>{d}</small></span></a>'
-    for c, ev, t, d, u in PICKS)
+    f'<a href="{B}{p[4]}" style="--c:var(--{p[0]})"{" class=img" if len(p) > 5 else ""}>' + (f'<img src="img/{p[5]}" alt="{p[6]}" loading="lazy">' if len(p) > 5 else "") +
+    f'<span class="top"><span class="k" style="color:var(--{p[0]})">{p[1]}</span><span class="go"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span></span><span><b>{p[2]}</b><small>{p[3]}</small></span></a>'
+    for p in PICKS)
 BCAST_TOTAL = sum(len(c) for _, c in BROADCAST)
 
 page("media.html", "Media | Jacks & Jokers Garage",
