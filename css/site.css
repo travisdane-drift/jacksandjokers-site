@@ -111,9 +111,23 @@ label.k{display:block;margin-bottom:8px}
 .others{gap:16px;margin-top:28px}
 .others a{flex:1 1 260px;background:var(--panel);border-radius:6px;padding:22px 24px;border-left:0;border-top:5px solid var(--c)}
 /* broadcast clips */
-.bcast{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:36px 40px;margin-top:40px}
-.bcast h3{font-size:30px;font-weight:800}
-.bcast ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
-.bcast a{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
-.bcast a span{color:var(--mute);font-weight:500;font-size:13px;white-space:nowrap}
-.bcast a.pick{color:var(--blue)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:40px}
+.picks a{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:210px;background:var(--panel);border-radius:6px;border-top:5px solid var(--c);padding:24px 26px 26px}
+.picks a:hover{background:#1B1B20}
+.picks .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.picks .go{width:48px;height:48px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;flex:none}
+.picks b{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;font-size:34px;font-weight:800;line-height:.95;display:block}
+.picks small{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.evs{margin-top:40px;border-top:1px solid var(--line)}
+.evs details{border-bottom:1px solid var(--line)}
+.evs summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none}
+.evs summary::-webkit-details-marker{display:none}
+.evs summary .d{font-size:32px;font-weight:800}
+.evs summary .n{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;color:var(--mute)}
+.evs summary .n::after{content:"+";font-size:26px;font-weight:400;color:var(--ink);width:20px;text-align:center}
+.evs details[open] summary .n::after{content:"\2013"}
+.clips{list-style:none;margin:0;padding:4px 0 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.clips a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;border:1px solid var(--edge);border-radius:4px;font-size:15px;font-weight:600}
+.clips a:hover{border-color:var(--ink)}
+.clips a.pick{border-color:var(--blue);color:var(--blue)}
+.clips svg{flex:none}

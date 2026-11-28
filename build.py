@@ -245,10 +245,22 @@ BROADCAST = [
    ("Travis, Turn 1", "L3ZaQwAnEw0?t=20363", 0), ("Travis, Turn 2", "L3ZaQwAnEw0?t=21004", 0), ("Dalton and JTP, Turn 2", "L3ZaQwAnEw0?t=31396", 0), ("Dalton, Turn 5", "L3ZaQwAnEw0?t=31427", 0),
    ("Travis, Turns 1–2", "ww9aPrlUUd0?t=24178", 1), ("Dalton, Turns 1–2", "ww9aPrlUUd0?t=24855", 0), ("Dalton, Turn 3", "ww9aPrlUUd0?t=24872", 0)]),
 ]
+TRI = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>'
 BCAST_HTML = "".join(
-    f'<div><h3 class="d">{ev} <span class="blue">{len(clips)}</span></h3><ul>' +
-    "".join(f'<li><a href="{B}{u}"{" class=pick" if pick else ""}>{label}<span>{"Team pick · " if pick else ""}Watch</span></a></li>' for label, u, pick in clips) +
-    '</ul></div>' for ev, clips in BROADCAST)
+    f'<details><summary><span class="d">{ev}</span><span class="n">{len(clips)} {"clip" if len(clips) == 1 else "clips"}</span></summary><ul class="clips">' +
+    "".join(f'<li><a href="{B}{u}"{" class=pick" if pick else ""}>{label}{TRI}</a></li>' for label, u, pick in clips) +
+    '</ul></details>' for ev, clips in BROADCAST)
+PICKS = [
+ ("pink", "Watkins Glen", "Travis sends Turn 8", "The one we keep rewatching.", "z8tM-wdWCH4?t=7852"),
+ ("teal", "Watkins Glen", "Tandem with T-Pain", "Travis and Dalton share the track with a guest.", "a8C1vR99ywM?t=20601"),
+ ("blue", "Watkins Glen", "Dalton and Faruk", "Door to door through the fast stuff.", "a8C1vR99ywM?t=6148"),
+ ("pink", "Lime Rock", "Travis, Turns 1 and 2", "Linked, on camera, start to finish.", "ww9aPrlUUd0?t=24178"),
+ ("purple", "Watkins Glen", "Corey on the skidpad", "The New Edge gets its screen time.", "a8C1vR99ywM?t=26377"),
+ ("blue", "Gingerman", "Dalton goes off", "It happens. The cameras were kind enough to catch it.", "sElSvNxOb8s?t=6082"),
+]
+PICKS_HTML = "".join(
+    f'<a href="{B}{u}" style="--c:var(--{c})"><span class="top"><span class="k" style="color:var(--{c})">{ev}</span><span class="go"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span></span><span><b>{t}</b><small>{d}</small></span></a>'
+    for c, ev, t, d, u in PICKS)
 BCAST_TOTAL = sum(len(c) for _, c in BROADCAST)
 
 page("media.html", "Media | Jacks & Jokers Garage",
@@ -277,8 +289,10 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <section class="sec" id="broadcast" data-kind="Broadcast" style="padding-top:72px"><div class="wrap">
 <p class="k blue">GRIDLIFE livestream · 2026</p>
 <h2 class="d h2" style="margin-top:14px">On the broadcast {BCAST_TOTAL} times.</h2>
-<p class="soft" style="max-width:620px;margin-top:20px">Every time the cameras found us in 2026. Each link opens the official GRIDLIFE stream at the moment we come on screen.</p>
-<div class="bcast">{BCAST_HTML}</div>
+<p class="soft" style="max-width:620px;margin-top:20px">Every time the cameras found us in 2026. Start with these six. Each one opens the official GRIDLIFE stream at the moment we come on screen.</p>
+<div class="picks">{PICKS_HTML}</div>
+<p class="k" style="margin-top:64px">Every appearance, by event</p>
+<div class="evs" style="margin-top:16px">{BCAST_HTML}</div>
 </div></section>
 <section class="sec" style="padding-top:64px"><div class="wrap"><div class="row" style="gap:20px">
 <div class="card" style="--c:var(--blue);flex:1 1 380px"><div class="body" style="padding:32px"><p class="k">Press and promoters</p>
