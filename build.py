@@ -26,7 +26,7 @@ def page(fname, title, desc, body, hero=False):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="img/tandem.jpg">
+<meta property="og:image" content="img/hero-tandem.jpg">
 <meta name="theme-color" content="#0A0A0C">
 <!-- Remove the next line at launch so search engines can list the site -->
 <meta name="robots" content="noindex">
@@ -67,15 +67,15 @@ def page(fname, title, desc, body, hero=False):
 
 
 DRIVERS = f"""
-<article class="card" style="--c:var(--pink)"><img src="img/mlp.jpg" alt="Pink My Little Pony Mustang on track" loading="lazy">
+<article class="card" style="--c:var(--pink)"><img src="img/mlp-smoke.jpg" alt="Pink My Little Pony Mustang drifting with a wall of tire smoke" loading="lazy">
 <div class="body"><p class="k">The My Little Pony car</p><h3 class="d h3" style="margin-top:8px">Travis</h3>
-<p class="small soft" style="margin-top:12px">Pink, loud and usually surrounded by kids who want a photo. It makes strangers smile right before it makes them cover their ears.</p></div></article>
-<article class="card" style="--c:var(--blue)"><img src="img/foxerie.jpg" alt="Black Fox body Mustang drifting in front of a crowd" loading="lazy">
+<p class="small soft" style="margin-top:12px">Pink, loud and usually surrounded by kids who want a photo. It makes strangers smile right before it makes them cover their ears.</p><a href="travis.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
+<article class="card" style="--c:var(--blue)"><img src="img/fox-pan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">
 <div class="body"><p class="k">EcoBoost Fox body</p><h3 class="d h3" style="margin-top:8px">Dalton</h3>
-<p class="small soft" style="margin-top:12px">Four cylinders, one turbo and a habit of ending up on the broadcast. {T("one line from Dalton")}</p></div></article>
+<p class="small soft" style="margin-top:12px">A turbo EcoBoost where the V8 is supposed to be, built by the guy who designs the swap kits. He has a habit of ending up on the broadcast.</p><a href="dalton.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
 <article class="card" style="--c:var(--purple)"><div class="ph">{T("photo of Corey's New Edge")}</div>
 <div class="body"><p class="k">Widebody New Edge · 4.6</p><h3 class="d h3" style="margin-top:8px">Corey</h3>
-<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. {T("one line from Corey")}</p></div></article>
+<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. {T("one line from Corey")}</p><a href="corey.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
 """
 
 NUMS = """
@@ -99,7 +99,7 @@ PARTNER_STRIP = """
 page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
      "Three drivers, three Mustangs. Schedule, media and free ride-alongs from the Jacks & Jokers drift team.", f"""
 <section class="hero">
-<img src="img/tandem.jpg" alt="Two team Mustangs drifting door to door in front of a full grandstand">
+<img src="img/hero-tandem.jpg" alt="The Fox body and the My Little Pony car drifting together at night, underglow lit, in a cloud of tire smoke">
 <div class="wrap">
 <p class="k" style="color:var(--ink)">All-Mustang drift team</p>
 <h1 class="d h1 big" style="margin-top:18px">Build. <span class="pink">Drift.<br>Destroy. Repeat.</span></h1>
@@ -131,9 +131,9 @@ page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
 <div><span class="k purple">Build log</span><b>Corey’s New Edge goes under the knife for its Pro-Am safety build</b></div>
 </div></div>
 <div class="row grid strip" style="margin-top:16px">
-<img src="img/foxbw.jpg" alt="Black and white shot of a Mustang drifting past empty grandstands" loading="lazy">
-<img src="img/foxcone.jpg" alt="Fox body Mustang sliding past a cone with a second car behind in smoke" loading="lazy">
-<img src="img/foxerie.jpg" alt="Fox body Mustang drifting in front of a packed grandstand" loading="lazy">
+<img src="img/tandem-night-1.jpg" alt="Both cars sliding through smoke under the lights" loading="lazy">
+<img src="img/mlp-side.jpg" alt="The My Little Pony car side-on at full lock with smoke pouring off the rear tires" loading="lazy">
+<img src="img/team-glow.jpg" alt="The two cars parked together at dusk with their underglow on" loading="lazy">
 </div></div></section>
 
 <section style="padding:80px 0 24px">{NUMS}</section>
@@ -157,11 +157,12 @@ page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
 """)
 
 # ---------------------------------------------------------------- Team
-def bio(color, kicker, name, img, alt, paras, season, flip=False):
+def bio(color, kicker, name, img, alt, paras, season, flip=False, link=""):
     pic = f'<img src="img/{img}" alt="{alt}" loading="lazy" style="flex:1 1 420px;min-width:0;height:400px;object-fit:cover;border-radius:6px">' if img else f'<div class="ph" style="flex:1 1 420px;height:400px;border-radius:6px">{alt}</div>'
     text = f"""<div style="flex:1 1 420px"><p class="k" style="color:var(--{color})">{kicker}</p>
 <h2 class="d h2" style="margin-top:12px">{name}</h2>{"".join(f'<p class="soft" style="margin-top:18px">{p}</p>' for p in paras)}
-<p class="small mute" style="margin-top:18px"><b style="color:var(--ink)">2026:</b> {season}</p></div>"""
+<p class="small mute" style="margin-top:18px"><b style="color:var(--ink)">2026:</b> {season}</p>
+<a class="btn sm" style="margin-top:22px" href="{link}">{name}'s full profile</a></div>"""
     return f'<section class="sec" style="padding-top:72px"><div class="wrap row" style="gap:40px 64px;align-items:center{";flex-direction:row-reverse" if flip else ""}">{pic}{text}</div></section>'
 
 
@@ -172,18 +173,15 @@ page("team.html", "The team | Jacks & Jokers Garage",
 <h1 class="d h1" style="margin-top:16px">We do the work. <span class="pink">Then we do donuts.</span></h1>
 <p class="lead" style="margin-top:24px">Jacks &amp; Jokers is three drivers and one camera guy who build, wire, tune and fix every car themselves. No shop bill, no hired crew, no hotel. Just Mustangs, a lot of tires and people who like each other.</p>
 </div></section>
-{bio("pink", "The My Little Pony car", "Travis", "mlp.jpg", "Pink My Little Pony Mustang on track",
-     ["An electrician by trade who wired his own race car and then made it look like a cartoon pony. Kids line up for photos with it at every event, which is the whole point.",
-      f"This winter the car gets a Cobra independent rear suspension. {T('engine and key specs')}"],
-     "GRIDLIFE CMP, Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest")}
-{bio("blue", "EcoBoost Fox body", "Dalton", "foxcone.jpg", "Black Fox body Mustang sliding past a cone",
-     [f"A Fox body with a turbo four-cylinder where the V8 is supposed to be, and a knack for being on screen whenever the broadcast cuts to drift. {T('Dalton bio: how he started, day job')}",
-      f"{T('key specs')}"],
-     "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True)}
+{bio("pink", "The My Little Pony car", "Travis", "mlp-side.jpg", "The My Little Pony car at full lock with smoke pouring off the rear tires",
+     ["An electrician by trade who wired his own race car and then made it look like a cartoon pony. Kids line up for photos with it at every event, which is the whole point."],
+     "GRIDLIFE CMP, Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", link="travis.html")}
+{bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Black Fox body notchback sliding past in a blur",
+     ["The team's lead mechanic, fabricator and parts designer, and the founder of Stroup Performance. His notchback runs a turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
+     "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True, link="dalton.html")}
 {bio("purple", "Widebody New Edge · 4.6", "Corey", "", T("photo of Corey's New Edge"),
-     [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}",
-      f"{T('key specs')}"],
-     "GRIDLIFE Watkins Glen, Carlisle Ford Nationals, Holley Ford Fest")}
+     [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}"],
+     "GRIDLIFE Watkins Glen, Carlisle Ford Nationals, Holley Ford Fest", link="corey.html")}
 <section class="sec" style="padding-top:72px"><div class="wrap"><div class="row panel" style="align-items:center">
 <div style="flex:1 1 420px"><p class="k teal">Behind the camera</p><h2 class="d h2" style="margin-top:12px">Adam</h2>
 <p class="soft" style="margin-top:18px">Adam runs the cameras all weekend. The drivers all film and edit too, which is how a three-car team puts out content like a much bigger one. {T('Adam bio')}</p></div>
@@ -223,12 +221,15 @@ def tile(kind, color, img, alt, title):
 
 
 TILES = "".join([
+    tile("Photo", "teal", "hero-tandem.jpg", "Both team cars drifting together at night with underglow lit", "Neon and tire smoke"),
+    tile("Photo", "teal", "mlp-smoke.jpg", "The My Little Pony car trailing a wall of smoke", "The MLP car doing MLP car things"),
+    tile("Photo", "teal", "fox-pan.jpg", "Fox body mid-drift with tire smoke", "Sixty feet of smoke"),
+    tile("Photo", "teal", "tandem-night-2.jpg", "The Fox body leading the My Little Pony car through smoke", "Door to door"),
+    tile("Photo", "teal", "fox-cone.jpg", "Fox body sliding past a cone with a second car in the smoke", "Cone, meet door"),
+    tile("Photo", "teal", "team-glow.jpg", "Both cars parked at dusk with underglow on", "After hours"),
     tile("Photo", "teal", "tandem.jpg", "Two Mustangs in tandem in front of a grandstand", "Tandem in front of a full house"),
-    tile("Photo", "teal", "foxbw.jpg", "Black and white shot of a Mustang drifting past grandstands", "Low sun, full lock"),
-    tile("Photo", "teal", "foxcone.jpg", "Fox body sliding past a cone with a second car in the smoke", "Cone, meet door"),
-    tile("Photo", "teal", "foxerie.jpg", "Fox body drifting in front of a crowd", "Full send, full stands"),
-    tile("Photo", "teal", "mlp.jpg", "Pink My Little Pony Mustang on track", "The MLP car doing MLP car things"),
-    tile("Photo", "teal", "foxpan.jpg", "Fox body mid-drift with tire smoke", "Sixty feet of smoke"),
+    tile("Photo", "teal", "fox-dirt.jpg", "Fox body kicking up dirt off the edge of the track", "Dalton goes gardening"),
+    tile("Photo", "teal", "mlp-paddock.jpg", "The My Little Pony car parked in the paddock", "Paddock parking, pony edition"),
 ])
 
 page("media.html", "Media | Jacks & Jokers Garage",
@@ -252,7 +253,7 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <button class="chip" type="button" value="Broadcast" aria-pressed="false">Broadcast clips</button>
 </div>
 <div class="row grid" style="margin-top:28px">{TILES}</div>
-<p class="small mute" style="margin-top:24px">Showing <span data-media-count>6</span>. More goes up after every event.</p>
+<p class="small mute" style="margin-top:24px">Showing <span data-media-count>9</span>. More goes up after every event.</p>
 </div></section>
 <section class="sec" style="padding-top:64px"><div class="wrap"><div class="row" style="gap:20px">
 <div class="card" style="--c:var(--blue);flex:1 1 380px"><div class="body" style="padding:32px"><p class="k">Press and promoters</p>
@@ -307,7 +308,7 @@ page("partners.html", "Partner with us | Jacks & Jokers Garage",
 <div style="flex:1 1 380px"><p class="k">Proof</p><h2 class="d" style="font-size:clamp(40px,4.6vw,68px);margin-top:14px">We already do this for ourselves.</h2>
 <p class="soft" style="margin-top:20px">Every video on this site was shot, cut and published by the team. At GRIDLIFE Watkins Glen in 2026 the cars were on the broadcast 20 times in one weekend.</p>
 <a href="media.html" style="display:inline-block;margin-top:22px;font-weight:700;padding:12px 0">See the media library</a></div>
-<img src="img/foxbw.jpg" alt="Black and white shot of a Mustang drifting past grandstands" loading="lazy" style="flex:1 1 420px;min-width:0;height:320px;object-fit:cover;border-radius:6px">
+<img src="img/tandem-night-2.jpg" alt="The two team cars in tandem under the lights" loading="lazy" style="flex:1 1 420px;min-width:0;height:320px;object-fit:cover;border-radius:6px">
 </div></section>
 <section class="sec" id="build" style="padding-top:80px"><div class="wrap"><div class="row" style="gap:40px 64px">
 <div style="flex:1 1 360px"><p class="k">Start here</p><h2 class="d h2" style="margin-top:14px">Build your partnership.</h2>
@@ -325,6 +326,100 @@ page("partners.html", "Partner with us | Jacks & Jokers Garage",
 <p data-form-msg role="status" hidden></p>
 </form></div></div></section>
 """)
+
+# ---------------------------------------------------------------- Driver pages
+def driver(slug, color, name, kicker, tagline, hero, hero_alt, facts, story, video, specs, season, quick, gallery, insta, others):
+    hero_html = (f'<section class="dhero"><img src="img/{hero}" alt="{hero_alt}">' if hero
+                 else '<section class="dhero empty">')
+    facts_html = "".join(f'<div><span class="k">{k}</span><b>{v}</b></div>' for k, v in facts)
+    story_html = "".join(f'<div><h3 class="d">{q}</h3><p>{a}</p></div>' for q, a in story)
+    if video:
+        video_html = f'<div class="video"><iframe src="https://www.youtube.com/embed/{video}" title="{name} interview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>'
+    else:
+        video_html = f'<div class="video"><div class="ph">{PLAY.replace("position:absolute;", "")}<span>{T("interview video: YouTube link")}</span></div></div>'
+    half = (len(specs) + 1) // 2
+    spec_tbl = lambda rows: '<table class="spec"><tbody>' + "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows) + '</tbody></table>'
+    quick_html = "".join(f'<div><span class="k">{k}</span><b>{v}</b></div>' for k, v in quick)
+    gal = "".join(f'<img src="img/{g}" alt="{a}" loading="lazy"{" class=wide" if i == 0 else ""}>' for i, (g, a) in enumerate(gallery)) if gallery else f'<div class="ph" style="height:260px;border-radius:6px">{T("photos of " + name + " and the car")}</div>'
+    other_html = "".join(f'<a href="{h}" style="--c:var(--{c})"><span class="k" style="color:var(--{c})">{k}</span><span class="d" style="display:block;font-size:34px;font-weight:800;margin-top:6px">{n}</span></a>' for h, c, n, k in others)
+    page(f"{slug}.html", f"{name} | Jacks & Jokers Garage", f"{name} drives the {kicker} for the Jacks & Jokers drift team.", f"""
+{hero_html}<div class="wrap">
+<p class="k" style="color:var(--{color})">{kicker}</p>
+<h1 class="d h1 big" style="margin-top:12px">{name}</h1>
+<p class="lead" style="margin-top:18px;color:var(--ink)">{tagline}</p>
+</div></section>
+<section><div class="wrap" style="padding-top:40px"><div class="facts">{facts_html}</div></div></section>
+<section class="sec" style="--c:var(--{color})"><div class="wrap">
+<p class="k">The driver</p><h2 class="d h2" style="margin-top:14px">In {name}'s words.</h2>
+<div class="qa">{story_html}</div>
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap">
+<p class="k">Interview</p><h2 class="d h2" style="margin-top:14px">Hear it from {name}.</h2>
+{video_html}
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap">
+<p class="k" style="color:var(--{color})">The car</p><h2 class="d h2" style="margin-top:14px">{kicker}</h2>
+<div class="specs">{spec_tbl(specs[:half])}{spec_tbl(specs[half:])}</div>
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap row" style="gap:40px 64px">
+<div style="flex:1 1 340px"><p class="k">2026 season</p><h2 class="d" style="font-size:clamp(36px,4vw,56px);margin-top:14px">Where {name} drove.</h2>
+<ul style="margin:22px 0 0;padding:0;list-style:none">{"".join(f'<li style="padding:12px 0;border-bottom:1px solid var(--line);font-weight:600">{e}</li>' for e in season)}</ul></div>
+<div style="flex:1 1 420px"><p class="k">Quick-fire</p><div class="facts" style="margin-top:22px">{quick_html}</div></div>
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap">
+<p class="k">Gallery</p><h2 class="d h2" style="margin-top:14px">Proof.</h2>
+<div class="gallery">{gal}</div>
+<p class="small mute" style="margin-top:18px">{T("photographer credits")}</p>
+</div></section>
+<section class="sec" style="padding-top:72px"><div class="wrap">
+<div class="row" style="gap:16px;align-items:center;justify-content:space-between"><p class="k">Follow {name}</p>
+<a class="btn sm" href="https://instagram.com/{insta.lstrip('@')}">{insta} on Instagram</a></div>
+<p class="k" style="margin-top:56px">The rest of the team</p>
+<div class="row others">{other_html}</div>
+</div></section>
+{PARTNER_STRIP}
+""")
+
+
+Q = ["How I got into drifting", "Why this Mustang", "My job on the team", "Best moment in the seat", "What I'm chasing in 2027", "What a partner gets from me"]
+QUICK = ["Pre-run ritual", "Song in the pits", "Track-day food", "Most-broken part", "Dream tandem partner", "Driving in three words"]
+blank_story = lambda who: [(q, T(f"{who}'s answer")) for q in Q]
+blank_quick = [(q, T("answer")) for q in QUICK]
+O = {"travis": ("travis.html", "pink", "Travis", "The My Little Pony car"), "dalton": ("dalton.html", "blue", "Dalton", "EcoBoost Fox body"), "corey": ("corey.html", "purple", "Corey", "Widebody New Edge")}
+SPEC_KEYS = ["Chassis", "Engine", "Power", "Engine management", "Transmission", "Rear end", "Front suspension", "Rear suspension", "Steering angle", "Wheels", "Tires", "Cage and safety", "Fuel system", "Built by"]
+spec = lambda known: [(k, known.get(k, T("from the car questionnaire"))) for k in SPEC_KEYS]
+
+driver("travis", "pink", "Travis", "The My Little Pony car", "Pink, loud and usually surrounded by kids who want a photo.",
+       "mlp-smoke.jpg", "The My Little Pony car drifting past with a wall of tire smoke behind it",
+       [("Hometown", T("hometown")), ("Day job", "Electrician by trade"), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", "@mylittleponycar")],
+       blank_story("Travis"), None,
+       spec({"Chassis": "New Edge Mustang", "Rear suspension": "Cobra independent rear suspension, going in over winter 2026–27", "Built by": "Travis, in the Jacks &amp; Jokers garage"}),
+       ["GRIDLIFE CMP", "GRIDLIFE Gingerman", "GRIDLIFE Watkins Glen", "GRIDLIFE Lime Rock Park", "Carlisle Ford Nationals", "Holley Ford Fest"],
+       blank_quick,
+       [("mlp-side.jpg", "The My Little Pony car side-on at full lock"), ("mlp-pan.jpg", "The car mid-slide on the oval"), ("mlp-paddock.jpg", "The car parked in the paddock, showing the livery"), ("mlp-front.jpg", "The car from the front, pink with a carbon hood"), ("tandem-night-1.jpg", "Chasing the Fox body through smoke at night"), ("team-dusk.jpg", "Both cars at dusk with underglow lit")],
+       "@mylittleponycar", [O["dalton"], O["corey"]])
+
+driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Lead mechanic, fabricator and parts designer. Also drives a bit.",
+       "fox-pan.jpg", "Dalton's black Fox body mid-drift with smoke off the rear tires",
+       [("Hometown", T("hometown")), ("Day job", T("day job")), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", "@stroup_performance")],
+       [("How I got into drifting", "Dalton has been working on Fords since before he was old enough to drive one. " + T("the rest of Dalton's answer")),
+        ("Why this Mustang", "A notchback Fox body with a turbocharged EcoBoost swap. No LS, no 5.0. " + T("Dalton's answer")),
+        ("My job on the team", "Lead mechanic, fabricator and parts designer at Jacks &amp; Jokers Garage. He also runs Stroup Performance, which makes bolt-on engine mount kits for EcoBoost swaps in Ford chassis.")]
+       + [(q, T("Dalton's answer")) for q in Q[3:]],
+       "0lumMKJw0Cg",
+       spec({"Chassis": "Fox body Mustang notchback", "Engine": "Turbocharged Ford EcoBoost swap", "Front suspension": "Synergy", "Cage and safety": "Cage Kits FIA roll cage", "Fuel system": "Radium fuel cell", "Built by": "Dalton, on Stroup Performance mounts"}),
+       ["GRIDLIFE Gingerman", "GRIDLIFE Watkins Glen", "GRIDLIFE Lime Rock Park", "Carlisle Ford Nationals", "Holley Ford Fest"],
+       blank_quick,
+       [("fox-cone.jpg", "The Fox body sliding past a cone with a second car in the smoke behind"), ("fox-side.jpg", "The Fox body in a panning shot"), ("fox-bank.jpg", "The Fox body on the banking under the lights"), ("fox-grid.jpg", "The Fox body side-on with a camera on the roof"), ("fox-rear.jpg", "The Fox body from behind, mid-slide"), ("fox-dirt.jpg", "The Fox body kicking up dirt off the edge of the track"), ("tandem-night-3.jpg", "Leading the My Little Pony car at night")],
+       "@stroup_performance", [O["travis"], O["corey"]])
+
+driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the team, and the widest.",
+       "", "",
+       [("Hometown", T("hometown")), ("Day job", T("day job")), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", T("driver account"))],
+       blank_story("Corey"), None,
+       spec({"Chassis": "New Edge Mustang with a widebody kit", "Engine": "4.6 V8", "Cage and safety": "Full safety build over winter 2026–27 for Pro-Am"}),
+       ["GRIDLIFE Watkins Glen", "Carlisle Ford Nationals", "Holley Ford Fest"],
+       blank_quick, [], "@jacksandjokersgarage", [O["travis"], O["dalton"]])
 
 # ---------------------------------------------------------------- 404
 page("404.html", "Off track | Jacks & Jokers Garage", "That page is not here.", """
