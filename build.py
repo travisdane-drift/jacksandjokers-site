@@ -224,7 +224,7 @@ page("schedule.html", "2027 schedule | Jacks & Jokers Garage",
 # ---------------------------------------------------------------- Media
 def tile(kind, color, img, alt, title):
     return f"""<figure class="tile" data-kind="{kind}" style="margin:0;--c:var(--{color})"><img src="img/{img}" alt="{alt}" loading="lazy"><span class="tag">{kind}</span>
-<figcaption class="cap"><b style="display:block">{title}</b><span style="color:#C9C9D0">{T("event · photographer")}</span></figcaption></figure>"""
+<figcaption class="cap"><b style="display:block">{title}</b></figcaption></figure>"""
 
 
 TILES = "".join([
@@ -276,7 +276,7 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <section><div class="wrap" style="padding-top:64px">
 <p class="k">Media</p>
 <h1 class="d h1" style="margin-top:16px">Shot, cut and posted <span class="pink">by us.</span></h1>
-<p class="lead" style="margin-top:24px">Every weekend we come home with a few hundred gigabytes and a sunburn. The video is all ours. The photos are ours and the event photographers', credited on every shot.</p>
+<p class="lead" style="margin-top:24px">Every weekend we come home with a few hundred gigabytes and a sunburn. The video is all ours. The photos are ours and the event photographers'.</p>
 </div></section>
 <section><div class="wrap" style="padding-top:40px">
 <div class="feature" style="min-height:520px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke">{PLAY}
@@ -417,7 +417,6 @@ def driver(slug, color, name, kicker, tagline, hero, hero_alt, facts, story, vid
 <section class="sec" style="padding-top:72px"><div class="wrap">
 <p class="k">Gallery</p><h2 class="d h2" style="margin-top:14px">Proof.</h2>
 <div class="gallery">{gal}</div>
-<p class="small mute" style="margin-top:18px">{T("photographer credits")}</p>
 </div></section>
 <section class="sec" style="padding-top:72px"><div class="wrap">
 <div class="row" style="gap:16px;align-items:center;justify-content:space-between"><p class="k">Follow {name}</p>
