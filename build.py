@@ -73,9 +73,9 @@ DRIVERS = f"""
 <article class="card" style="--c:var(--blue)"><img src="img/fox-pan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">
 <div class="body"><p class="k">EcoBoost Fox body</p><h3 class="d h3" style="margin-top:8px">Dalton</h3>
 <p class="small soft" style="margin-top:12px">A turbo EcoBoost where the V8 is supposed to be, built by the guy who designs the swap kits. He has a habit of ending up on the broadcast.</p><a href="dalton.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
-<article class="card" style="--c:var(--purple)"><div class="ph">{T("photo of Corey's New Edge")}</div>
+<article class="card" style="--c:var(--purple)"><img src="img/corey-concept-card.jpg" alt="Concept sketch of a widebody New Edge Mustang drift car in a black, pink, blue and purple livery" loading="lazy">
 <div class="body"><p class="k">Widebody New Edge · 4.6</p><h3 class="d h3" style="margin-top:8px">Corey</h3>
-<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. {T("one line from Corey")}</p><a href="corey.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
+<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. Concept sketch shown until the real thing is ready for its close-up.</p><a href="corey.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
 """
 
 NUMS = """
@@ -179,7 +179,7 @@ page("team.html", "The team | Jacks & Jokers Garage",
 {bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Black Fox body notchback sliding past in a blur",
      ["The team's lead mechanic, fabricator and parts designer, and the founder of Stroup Performance. His notchback runs a turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
      "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True, link="dalton.html")}
-{bio("purple", "Widebody New Edge · 4.6", "Corey", "", T("photo of Corey's New Edge"),
+{bio("purple", "Widebody New Edge · 4.6", "Corey", "corey-concept-card.jpg", "Concept sketch of a widebody New Edge Mustang drift car",
      [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}"],
      "GRIDLIFE Watkins Glen, Carlisle Ford Nationals, Holley Ford Fest", link="corey.html")}
 <section class="sec" style="padding-top:72px"><div class="wrap"><div class="row panel" style="align-items:center">
@@ -433,13 +433,13 @@ driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Lead mechanic, fabricat
        [("fox-cone.jpg", "The Fox body sliding past a cone with a second car in the smoke behind"), ("fox-side.jpg", "The Fox body in a panning shot"), ("fox-bank.jpg", "The Fox body on the banking under the lights"), ("fox-grid.jpg", "The Fox body side-on with a camera on the roof"), ("fox-rear.jpg", "The Fox body from behind, mid-slide"), ("fox-dirt.jpg", "The Fox body kicking up dirt off the edge of the track"), ("tandem-night-3.jpg", "Leading the My Little Pony car at night")],
        "@stroup_performance", [O["travis"], O["corey"]])
 
-driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the team, and the widest.",
+driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the team, and the widest. Concept sketch below until the real car is photographed.",
        "", "",
        [("Hometown", T("hometown")), ("Day job", T("day job")), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", T("driver account"))],
        blank_story("Corey"), None,
        spec({"Chassis": "New Edge Mustang with a widebody kit", "Engine": "4.6 V8", "Cage and safety": "Full safety build over winter 2026–27 for Pro-Am"}),
        ["GRIDLIFE Watkins Glen", "Carlisle Ford Nationals", "Holley Ford Fest"],
-       blank_quick, [], "@jacksandjokersgarage", [O["travis"], O["dalton"]])
+       blank_quick, [("corey-concept.jpg", "Concept study sheet for the widebody New Edge: three-quarter, side, front and rear views with detail sketches")], "@jacksandjokersgarage", [O["travis"], O["dalton"]])
 
 # ---------------------------------------------------------------- Driver questionnaire (unlisted)
 def slug(t):
