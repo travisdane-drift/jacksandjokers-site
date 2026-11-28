@@ -289,8 +289,8 @@ page("media.html", "Media | Jacks & Jokers Garage",
 </div></section>
 <section class="sec" id="broadcast" data-kind="Broadcast" style="padding-top:72px"><div class="wrap">
 <p class="k blue">GRIDLIFE livestream · 2026</p>
-<h2 class="d h2" style="margin-top:14px">On the broadcast {BCAST_TOTAL} times.</h2>
-<p class="soft" style="max-width:620px;margin-top:20px">Every time the cameras found us in 2026. Start with these six. Each one opens the official GRIDLIFE stream at the moment we come on screen.</p>
+<h2 class="d h2" style="margin-top:14px">From the broadcast.</h2>
+<p class="soft" style="max-width:620px;margin-top:20px">The cameras found us {BCAST_TOTAL} times in 2026. Start with these six. Each one opens the official GRIDLIFE stream at the moment we come on screen.</p>
 <div class="picks">{PICKS_HTML}</div>
 <p class="k" style="margin-top:64px">Every appearance, by event</p>
 <div class="evs" style="margin-top:16px">{BCAST_HTML}</div>
