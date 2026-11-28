@@ -255,7 +255,7 @@ PICKS = [
  ("teal", "Watkins Glen", "Tandem with T-Pain", "Travis and Dalton share the track with a guest.", "a8C1vR99ywM?t=20601", "clip-tpain-tandem.jpg", "Broadcast frame of the Fox body and the My Little Pony car side by side at Watkins Glen with a wall of smoke behind them"),
  ("blue", "Watkins Glen", "Dalton and Faruk", "Chasing through the smoke at Watkins Glen.", "a8C1vR99ywM?t=6148", "clip-dalton-faruk.jpg", "Broadcast frame of the Fox body from behind, sideways through a corner, following another car into a cloud of tire smoke"),
  ("pink", "Lime Rock", "Travis, Turns 1 and 2", "Linked, on camera, start to finish.", "ww9aPrlUUd0?t=24178", "clip-travis-limerock.jpg", "Broadcast frame of the My Little Pony car coming at the camera sideways through its own smoke at Lime Rock Park"),
- ("purple", "Watkins Glen", "Corey on the skidpad", "The New Edge gets its screen time.", "a8C1vR99ywM?t=26377"),
+ ("purple", "Watkins Glen", "Corey on the skidpad", "The New Edge gets its screen time.", "a8C1vR99ywM?t=26377", "clip-corey-skidpad.jpg", "Broadcast frame of Corey's black and red New Edge Mustang sliding past the barriers on the Watkins Glen skidpad"),
  ("blue", "Lime Rock", "Dalton and JTP", "On track with Formula Drift winner Justin Pawlak.", "L3ZaQwAnEw0?t=31396"),
 ]
 PICKS_HTML = "".join(
