@@ -232,6 +232,25 @@ TILES = "".join([
     tile("Photo", "teal", "mlp-paddock.jpg", "The My Little Pony car parked in the paddock", "Paddock parking, pony edition"),
 ])
 
+B = "https://youtu.be/"
+BROADCAST = [
+ ("CMP", [("Travis, kart track", "arZmPuTaDyk?t=1594", 0)]),
+ ("Gingerman", [("Dalton goes off", "sElSvNxOb8s?t=6082", 0), ("Travis, Turn 1", "sElSvNxOb8s?t=6271", 0), ("Travis, mid-corner", "vQdPiYNeICY?t=34309", 0), ("Dalton, back half", "vQdPiYNeICY?t=34540", 0)]),
+ ("Watkins Glen", [("Travis, Bus Stop", "etVATwq4bdM?t=5937", 0), ("Travis and Dalton, Turns 8–9", "etVATwq4bdM?t=6006", 0), ("Travis and Dalton, Turns 8–9", "etVATwq4bdM?t=6188", 0), ("Dalton, Carousel", "etVATwq4bdM?t=6924", 0),
+   ("Dalton and Faruk", "a8C1vR99ywM?t=6148", 0), ("Dalton, Carousel", "a8C1vR99ywM?t=10299", 0), ("Dalton, Bus Stop", "a8C1vR99ywM?t=10467", 0), ("Travis, Turn 9", "a8C1vR99ywM?t=20395", 0),
+   ("Travis and Dalton with T-Pain", "a8C1vR99ywM?t=20601", 0), ("Dalton and Travis, Turns 10–11", "a8C1vR99ywM?t=20791", 0), ("Corey, skidpad", "a8C1vR99ywM?t=26377", 0), ("Travis, Turn 9", "a8C1vR99ywM?t=26911", 0),
+   ("Travis, Carousel", "a8C1vR99ywM?t=27207", 0), ("Travis, Turn 9", "a8C1vR99ywM?t=27280", 0), ("Dalton, Turn 7", "z8tM-wdWCH4?t=7668", 0), ("Dalton and Faruk, Turns 8–9", "z8tM-wdWCH4?t=7692", 0),
+   ("Travis, Bus Stop", "z8tM-wdWCH4?t=7770", 0), ("Travis, Turn 8", "z8tM-wdWCH4?t=7852", 1), ("Dalton and Travis, Turns 8–9", "z8tM-wdWCH4?t=7862", 0), ("Dalton, camera car", "z8tM-wdWCH4?t=11680", 0)]),
+ ("Lime Rock", [("Dalton and Travis, Turn 1", "L3ZaQwAnEw0?t=7682", 0), ("Dalton, Turns 1–2", "L3ZaQwAnEw0?t=8000", 0), ("Dalton and Travis, Turn 1", "L3ZaQwAnEw0?t=19943", 0), ("Travis shout-out", "L3ZaQwAnEw0?t=20201", 0),
+   ("Travis, Turn 1", "L3ZaQwAnEw0?t=20363", 0), ("Travis, Turn 2", "L3ZaQwAnEw0?t=21004", 0), ("Dalton and JTP, Turn 2", "L3ZaQwAnEw0?t=31396", 0), ("Dalton, Turn 5", "L3ZaQwAnEw0?t=31427", 0),
+   ("Travis, Turns 1–2", "ww9aPrlUUd0?t=24178", 1), ("Dalton, Turns 1–2", "ww9aPrlUUd0?t=24855", 0), ("Dalton, Turn 3", "ww9aPrlUUd0?t=24872", 0)]),
+]
+BCAST_HTML = "".join(
+    f'<div><h3 class="d">{ev} <span class="blue">{len(clips)}</span></h3><ul>' +
+    "".join(f'<li><a href="{B}{u}"{" class=pick" if pick else ""}>{label}<span>{"Team pick · " if pick else ""}Watch</span></a></li>' for label, u, pick in clips) +
+    '</ul></div>' for ev, clips in BROADCAST)
+BCAST_TOTAL = sum(len(c) for _, c in BROADCAST)
+
 page("media.html", "Media | Jacks & Jokers Garage",
      "Photos, video and broadcast clips from the Jacks & Jokers drift team, shot and edited in-house.", f"""
 <section><div class="wrap" style="padding-top:64px">
@@ -253,7 +272,13 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <button class="chip" type="button" value="Broadcast" aria-pressed="false">Broadcast clips</button>
 </div>
 <div class="row grid" style="margin-top:28px">{TILES}</div>
-<p class="small mute" style="margin-top:24px">Showing <span data-media-count>9</span>. More goes up after every event.</p>
+<p class="small mute" style="margin-top:24px">More goes up after every event.</p>
+</div></section>
+<section class="sec" id="broadcast" data-kind="Broadcast" style="padding-top:72px"><div class="wrap">
+<p class="k blue">GRIDLIFE livestream · 2026</p>
+<h2 class="d h2" style="margin-top:14px">On the broadcast {BCAST_TOTAL} times.</h2>
+<p class="soft" style="max-width:620px;margin-top:20px">Every time the cameras found us in 2026. Each link opens the official GRIDLIFE stream at the moment we come on screen.</p>
+<div class="bcast">{BCAST_HTML}</div>
 </div></section>
 <section class="sec" style="padding-top:64px"><div class="wrap"><div class="row" style="gap:20px">
 <div class="card" style="--c:var(--blue);flex:1 1 380px"><div class="body" style="padding:32px"><p class="k">Press and promoters</p>
@@ -307,7 +332,7 @@ page("partners.html", "Partner with us | Jacks & Jokers Garage",
 <section class="sec" style="padding-top:72px"><div class="wrap row" style="gap:32px 64px;align-items:center">
 <div style="flex:1 1 380px"><p class="k">Proof</p><h2 class="d" style="font-size:clamp(40px,4.6vw,68px);margin-top:14px">We already do this for ourselves.</h2>
 <p class="soft" style="margin-top:20px">Every video on this site was shot, cut and published by the team. At GRIDLIFE Watkins Glen in 2026 the cars were on the broadcast 20 times in one weekend.</p>
-<a href="media.html" style="display:inline-block;margin-top:22px;font-weight:700;padding:12px 0">See the media library</a></div>
+<div class="row" style="gap:8px 28px;margin-top:22px"><a href="media.html#broadcast" style="font-weight:700;padding:12px 0">Watch all 36 broadcast clips</a><a href="media.html" style="font-weight:700;padding:12px 0">See the media library</a></div></div>
 <img src="img/tandem-night-2.jpg" alt="The two team cars in tandem under the lights" loading="lazy" style="flex:1 1 420px;min-width:0;height:320px;object-fit:cover;border-radius:6px">
 </div></section>
 <section class="sec" id="build" style="padding-top:80px"><div class="wrap"><div class="row" style="gap:40px 64px">
