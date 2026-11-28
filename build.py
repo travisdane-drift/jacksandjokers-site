@@ -8,6 +8,13 @@ NAV = [("team.html", "Team"), ("schedule.html", "Schedule"), ("media.html", "Med
 PLAY = '<span class="play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span>'
 
 
+def FLIP(style):
+    """Corey's car: the real photo cross-fading with the 2027 concept livery composited onto it."""
+    return (f'<div class="flip" style="{style}"><img src="img/corey-real.jpg" alt="Corey&#39;s black and red New Edge Mustang mid-slide in front of a crowd" loading="lazy">'
+            '<img class="b" src="img/corey-livery.jpg" alt="The same shot with the planned 2027 livery mocked up on the car" loading="lazy">'
+            '<span class="lab a">As raced</span><span class="lab b">2027 concept livery</span></div>')
+
+
 def T(text):
     """Marks a detail that still needs the team's input."""
     return f'<span class="todo">[{text}]</span>'
@@ -73,9 +80,9 @@ DRIVERS = f"""
 <article class="card" style="--c:var(--blue)"><img src="img/fox-pan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">
 <div class="body"><p class="k">EcoBoost Fox body</p><h3 class="d h3" style="margin-top:8px">Dalton</h3>
 <p class="small soft" style="margin-top:12px">A turbo EcoBoost where the V8 is supposed to be, built by the guy who designs the swap kits. He has a habit of ending up on the broadcast.</p><a href="dalton.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
-<article class="card" style="--c:var(--purple)"><img src="img/corey-concept.jpg" alt="Concept study sheet of a widebody New Edge Mustang drift car in a black, pink, blue and purple livery" loading="lazy" style="object-fit:contain;background:#fff">
+<article class="card" style="--c:var(--purple)">{FLIP("height:250px")}
 <div class="body"><p class="k">Widebody New Edge · 4.6</p><h3 class="d h3" style="margin-top:8px">Corey</h3>
-<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. Concept sketch shown until the real thing is ready for its close-up.</p><a href="corey.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
+<p class="small soft" style="margin-top:12px">The newest build on the team and the widest thing in the paddock. Shown as raced, and with the livery planned for 2027.</p><a href="corey.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
 """
 
 NUMS = """
@@ -158,7 +165,7 @@ page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
 
 # ---------------------------------------------------------------- Team
 def bio(color, kicker, name, img, alt, paras, season, flip=False, link=""):
-    pic = f'<img src="img/{img}" alt="{alt}" loading="lazy" style="flex:1 1 420px;min-width:0;height:400px;object-fit:{"contain;background:#fff" if "concept" in img else "cover"};border-radius:6px">' if img else f'<div class="ph" style="flex:1 1 420px;height:400px;border-radius:6px">{alt}</div>'
+    pic = FLIP("flex:1 1 420px;min-width:0;height:400px;border-radius:6px") if img == "corey-flip" else f'<img src="img/{img}" alt="{alt}" loading="lazy" style="flex:1 1 420px;min-width:0;height:400px;object-fit:cover;border-radius:6px">' if img else f'<div class="ph" style="flex:1 1 420px;height:400px;border-radius:6px">{alt}</div>'
     text = f"""<div style="flex:1 1 420px"><p class="k" style="color:var(--{color})">{kicker}</p>
 <h2 class="d h2" style="margin-top:12px">{name}</h2>{"".join(f'<p class="soft" style="margin-top:18px">{p}</p>' for p in paras)}
 <p class="small mute" style="margin-top:18px"><b style="color:var(--ink)">2026:</b> {season}</p>
@@ -179,7 +186,7 @@ page("team.html", "The team | Jacks & Jokers Garage",
 {bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Black Fox body notchback sliding past in a blur",
      ["The team's lead mechanic, fabricator and parts designer, and the founder of Stroup Performance. His notchback runs a turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
      "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True, link="dalton.html")}
-{bio("purple", "Widebody New Edge · 4.6", "Corey", "corey-concept.jpg", "Concept study sheet of a widebody New Edge Mustang drift car",
+{bio("purple", "Widebody New Edge · 4.6", "Corey", "corey-flip", "",
      [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}"],
      "GRIDLIFE Watkins Glen, Carlisle Ford Nationals, Holley Ford Fest", link="corey.html")}
 <section class="sec" style="padding-top:72px"><div class="wrap"><div class="row panel" style="align-items:center">
@@ -380,7 +387,7 @@ def driver(slug, color, name, kicker, tagline, hero, hero_alt, facts, story, vid
     half = (len(specs) + 1) // 2
     spec_tbl = lambda rows: '<table class="spec"><tbody>' + "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows) + '</tbody></table>'
     quick_html = "".join(f'<div><span class="k">{k}</span><b>{v}</b></div>' for k, v in quick)
-    gal = "".join(f'<img src="img/{g}" alt="{a}" loading="lazy"{" class=wide" if i == 0 else ""}>' for i, (g, a) in enumerate(gallery)) if gallery else f'<div class="ph" style="height:260px;border-radius:6px">{T("photos of " + name + " and the car")}</div>'
+    gal = "".join(FLIP("grid-column:1/-1;aspect-ratio:3/2;max-height:620px;border-radius:6px") if g == "corey-flip" else f'<img src="img/{g}" alt="{a}" loading="lazy"{" class=wide" if i == 0 else ""}>' for i, (g, a) in enumerate(gallery)) if gallery else f'<div class="ph" style="height:260px;border-radius:6px">{T("photos of " + name + " and the car")}</div>'
     other_html = "".join(f'<a href="{h}" style="--c:var(--{c})"><span class="k" style="color:var(--{c})">{k}</span><span class="d" style="display:block;font-size:34px;font-weight:800;margin-top:6px">{n}</span></a>' for h, c, n, k in others)
     page(f"{slug}.html", f"{name} | Jacks & Jokers Garage", f"{name} drives the {kicker} for the Jacks & Jokers drift team.", f"""
 {hero_html}<div class="wrap">
@@ -473,13 +480,13 @@ driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Lead mechanic, fabricat
        [("fox-cone.jpg", "The Fox body sliding past a cone with a second car in the smoke behind"), ("fox-side.jpg", "The Fox body in a panning shot"), ("fox-bank.jpg", "The Fox body on the banking under the lights"), ("fox-grid.jpg", "The Fox body side-on with a camera on the roof"), ("fox-rear.jpg", "The Fox body from behind, mid-slide"), ("fox-dirt.jpg", "The Fox body kicking up dirt off the edge of the track"), ("tandem-night-3.jpg", "Leading the My Little Pony car at night")],
        "@stroup_performance", [O["travis"], O["corey"]])
 
-driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the team, and the widest. Concept sketch below until the real car is photographed.",
-       "", "",
+driver("corey", "purple", "Corey", "Widebody New Edge", "The newest build on the team, and the widest. New livery coming for 2027.",
+       "corey-real.jpg", "Corey&#39;s black and red New Edge Mustang mid-slide in front of a crowd",
        [("Hometown", T("hometown")), ("Day job", T("day job")), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", T("driver account"))],
        blank_story("Corey"), None,
        spec({"Chassis": "New Edge Mustang with a widebody kit", "Engine": "4.6 V8", "Cage and safety": "Full safety build over winter 2026–27 for Pro-Am"}),
        ["GRIDLIFE Watkins Glen", "Carlisle Ford Nationals", "Holley Ford Fest"],
-       blank_quick, [("corey-concept.jpg", "Concept study sheet for the widebody New Edge: three-quarter, side, front and rear views with detail sketches")], "@jacksandjokersgarage", [O["travis"], O["dalton"]])
+       blank_quick, [("corey-flip", ""), ("clip-corey-skidpad.jpg", "Broadcast frame of the New Edge on the Watkins Glen skidpad"), ("corey-concept.jpg", "Concept study sheet for the widebody New Edge: three-quarter, side, front and rear views with detail sketches")], "@jacksandjokersgarage", [O["travis"], O["dalton"]])
 
 # ---------------------------------------------------------------- Driver questionnaire (unlisted)
 def slug(t):

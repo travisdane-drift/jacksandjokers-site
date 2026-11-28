@@ -140,3 +140,13 @@ label.k{display:block;margin-bottom:8px}
 .clips a:hover{border-color:var(--ink)}
 .clips a.pick{border-color:var(--blue);color:var(--blue)}
 .clips svg{flex:none}
+/* as-raced / concept flip */
+.flip{position:relative;overflow:hidden;background:#151518}
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flip .b{animation:flipb 6s ease-in-out infinite}
+.flip .lab{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:rgba(10,10,12,.88);padding:6px 10px;border-left:4px solid var(--purple);border-radius:2px}
+.flip .lab.b{border-left-color:var(--pink)}
+.flip .lab.a{animation:flipa 6s ease-in-out infinite}
+@keyframes flipb{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@keyframes flipa{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.flip .b,.flip .lab.a{animation:none}.flip img.b{opacity:0}.flip .lab.b{display:none}}
