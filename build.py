@@ -252,7 +252,7 @@ BCAST_HTML = "".join(
     '</ul></details>' for ev, clips in BROADCAST)
 PICKS = [
  ("pink", "Watkins Glen", "Travis sends Turn 8", "The one we keep rewatching.", "z8tM-wdWCH4?t=7852", "clip-travis-turn8.jpg", "Broadcast frame of the My Little Pony car from behind, sideways in a cloud of tire smoke at Watkins Glen"),
- ("teal", "Watkins Glen", "Tandem with T-Pain", "Travis and Dalton share the track with a guest.", "a8C1vR99ywM?t=20601"),
+ ("teal", "Watkins Glen", "Tandem with T-Pain", "Travis and Dalton share the track with a guest.", "a8C1vR99ywM?t=20601", "clip-tpain-tandem.jpg", "Broadcast frame of the Fox body and the My Little Pony car side by side at Watkins Glen with a wall of smoke behind them"),
  ("blue", "Watkins Glen", "Dalton and Faruk", "Door to door through the fast stuff.", "a8C1vR99ywM?t=6148"),
  ("pink", "Lime Rock", "Travis, Turns 1 and 2", "Linked, on camera, start to finish.", "ww9aPrlUUd0?t=24178"),
  ("purple", "Watkins Glen", "Corey on the skidpad", "The New Edge gets its screen time.", "a8C1vR99ywM?t=26377"),
