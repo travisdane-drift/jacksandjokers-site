@@ -85,7 +85,7 @@ DRIVERS = f"""
 <article class="card" style="--c:var(--pink)"><img src="img/mlp-smoke.jpg" alt="Pink My Little Pony Mustang drifting with a wall of tire smoke" loading="lazy">
 <div class="body"><p class="k">The My Little Pony car</p><h3 class="d h3" style="margin-top:8px">Travis</h3>
 <p class="small soft" style="margin-top:12px">Pink, loud and usually surrounded by kids who want a photo. It makes strangers smile right before it makes them cover their ears.</p><a href="travis.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
-<article class="card" style="--c:var(--blue)"><img src="img/fox-pan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">
+<article class="card" style="--c:var(--blue)"><img src="img/fox-pan.jpg" alt="Dark blue Fox body Mustang mid-drift with tire smoke" loading="lazy">
 <div class="body"><p class="k">EcoBoost Fox body</p><h3 class="d h3" style="margin-top:8px">Dalton</h3>
 <p class="small soft" style="margin-top:12px">A turbo EcoBoost where the V8 is supposed to be, built by the guy who designs the swap kits. He has a habit of ending up on the broadcast.</p><a href="dalton.html" style="display:inline-block;margin-top:14px;padding:10px 0;font-size:14px;font-weight:700">Driver and car details</a></div></article>
 <article class="card" style="--c:var(--purple)">{FLIP("height:250px")}
@@ -137,7 +137,7 @@ page("index.html", "Jacks & Jokers Garage | All-Mustang drift team",
 <div><p class="k">News and media</p><h2 class="d h2" style="margin-top:14px">Fresh off the trailer.</h2></div>
 <a href="media.html" class="mute" style="font-weight:600;padding:12px 0">All photos and video</a></div>
 <div class="row grid" style="margin-top:44px">
-<a class="feature" href="media.html" style="flex:2 1 480px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke" loading="lazy">{PLAY}
+<a class="feature" href="media.html" style="flex:2 1 480px"><img src="img/foxpan.jpg" alt="Dark blue Fox body Mustang mid-drift with tire smoke" loading="lazy">{PLAY}
 <span class="cap"><span class="k" style="display:block;color:var(--ink)">Race Fuel Recap · Watkins Glen</span>
 <span class="d" style="display:block;font-size:38px;font-weight:800;margin-top:8px">On the broadcast 20 times in one weekend</span></span></a>
 <div class="news" style="flex:1 1 300px">
@@ -191,8 +191,8 @@ page("team.html", "The team | Jacks & Jokers Garage",
 {bio("pink", "The My Little Pony car", "Travis", "mlp-side.jpg", "The My Little Pony car at full lock with smoke pouring off the rear tires",
      ["Travis started Jacks &amp; Jokers in 2009 building trucks, off-roaders and more than 100 caf&eacute; racers. He is an electrician by trade who pulled a 2003 Mustang GT out of a junkyard, put a Coyote in it and made it look like a cartoon pony. Kids line up for photos with it at every event, which is the whole point."],
      "GRIDLIFE CMP, Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", link="travis.html")}
-{bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Black Fox body notchback sliding past in a blur",
-     ["The team's lead mechanic, fabricator and parts designer, and the founder of Stroup Performance. His notchback runs a turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
+{bio("blue", "EcoBoost Fox body", "Dalton", "fox-side.jpg", "Dark blue Fox body notchback sliding past in a blur",
+     ["Dalton Stroup, No. 80, from Kittanning, PA. An electronics engineer by day, the team's lead mechanic and fabricator on weekends, and the founder of Stroup Performance. His 1988 notchback runs a 400-horsepower turbocharged EcoBoost where everyone expects a V8, on mounts he designed himself."],
      "GRIDLIFE Gingerman, Watkins Glen and Lime Rock, Carlisle Ford Nationals, Holley Ford Fest", flip=True, link="dalton.html")}
 {bio("purple", "Widebody New Edge · 4.6", "Corey", "corey-flip", "",
      [f"The newest build on the team: a 4.6 New Edge under a widebody kit, getting a full safety build over the winter for Pro-Am. {T('Corey bio')}"],
@@ -290,7 +290,7 @@ page("media.html", "Media | Jacks & Jokers Garage",
 <p class="lead" style="margin-top:24px">Every weekend we come home with a few hundred gigabytes and a sunburn. The video is all ours. The photos are ours and the event photographers'.</p>
 </div></section>
 <section><div class="wrap" style="padding-top:40px">
-<a class="feature" href="https://www.youtube.com/@racefuelonly" target="_blank" rel="noopener" style="min-height:520px"><img src="img/foxpan.jpg" alt="Black Fox body Mustang mid-drift with tire smoke">{PLAY}
+<a class="feature" href="https://www.youtube.com/@racefuelonly" target="_blank" rel="noopener" style="min-height:520px"><img src="img/foxpan.jpg" alt="Dark blue Fox body Mustang mid-drift with tire smoke">{PLAY}
 <div class="cap"><p class="k" style="color:var(--ink)">Race Fuel Recap · Watch on Race Fuel Only</p>
 <p class="d" style="font-size:clamp(34px,4vw,56px);margin-top:8px">GRIDLIFE Watkins Glen</p>
 <p class="small soft" style="margin-top:8px">Three cars, one very fast carousel and a camera car that worked harder than anyone.</p></div></a>
@@ -477,17 +477,33 @@ driver("travis", "pink", "Travis", "The My Little Pony car", "Travis Dane Uhl, N
        [("mlp-side.jpg", "The My Little Pony car side-on at full lock"), ("mlp-pan.jpg", "The car mid-slide on the oval"), ("mlp-paddock.jpg", "The car parked in the paddock, showing the livery"), ("mlp-front.jpg", "The car from the front, pink with a carbon hood"), ("mlp-holley-1.jpg", "Sliding along the wall under the Holley banner"), ("mlp-holley-2.jpg", "At full lock in front of the crowd at Holley Ford Fest"), ("mlp-holley-3.jpg", "The car mid-corner at Holley Ford Fest, showing the full livery"), ("tandem-night-1.jpg", "Chasing the Fox body through smoke at night"), ("team-dusk.jpg", "Both cars at dusk with underglow lit")],
        "@mylittleponycar", [O["dalton"], O["corey"]])
 
-driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Lead mechanic, fabricator and parts designer. Also drives a bit.",
-       "fox-pan.jpg", "Dalton's black Fox body mid-drift with smoke off the rear tires",
-       [("Hometown", T("hometown")), ("Day job", T("day job")), ("Car number", T("number")), ("Drifting since", T("year")), ("Favourite track", T("track")), ("Instagram", "@stroup_performance")],
-       [("How I got into drifting", "Dalton has been working on Fords since before he was old enough to drive one. " + T("the rest of Dalton's answer")),
-        ("Why this Mustang", "A notchback Fox body with a turbocharged EcoBoost swap. No LS, no 5.0. " + T("Dalton's answer")),
-        ("My job on the team", "Lead mechanic, fabricator and parts designer at Jacks &amp; Jokers Garage. He also runs Stroup Performance, which makes bolt-on engine mount kits for EcoBoost swaps in Ford chassis.")]
-       + [(q, T("Dalton's answer")) for q in Q[3:]],
+driver("dalton", "blue", "Dalton", "EcoBoost Fox body", "Dalton Stroup, No. 80. Builds his own car, wrenches on everyone else's and runs a turbo four-cylinder where the V8 is supposed to be.",
+       "fox-pan.jpg", "Dalton's dark blue Fox body mid-drift with smoke off the rear tires",
+       [("Hometown", "Kittanning, PA"), ("Day job", "Electronics engineer"), ("Car number", "80"), ("Drifting since", "2023"), ("First event", "ClubLoose II at Pitt Race"), ("Licence", "GRIDLIFE full-course drift"),
+        ("Favourite track", "Watkins Glen"), ("Favourite corner", "Turn 8, Watkins Glen"), ("Instagram", "@stroup_performance"), ("YouTube", "@stroupperformance")],
+       [("How I got into drifting", "I built my Fox body to do it all. I wanted a street car that could also road race, drift, drag, whatever I could do with it. That was until Travis convinced me to come to a ClubLoose event at Pitt Race."),
+        ("Why this Mustang", "Mustangs run in the family. My grandparents have a '66 coupe, one uncle has a '67 and another has a '71 Mach 1. I chose the Fox because it's my favorite generation of Mustang."),
+        ("How I ended up on Jacks &amp; Jokers", "I've been here since the beginning. At one point it was just a few friends who liked drifting at local events. Now we're a team, traveling the country and putting on a show for thousands of spectators."),
+        ("My job on the team", "Besides driving, I wrench on the cars. That might be swapping an EcoBoost into my own car or helping Travis pull and reinstall his engine the night before an event. I also run Stroup Performance, which makes bolt-on engine mount kits for EcoBoost swaps in Ford chassis."),
+        ("Best moment in the seat", "Linking Turns 8 to 11 at Watkins Glen with my mom in the passenger seat and T-Pain trailing right behind me."),
+        ("Worst day at the track", "The first day at Gingerman for GRIDLIFE Midwest Fest. It was my first full-course drift event with GRIDLIFE and I felt like I didn't have the skills the rest of the field had. Over the weekend I learned not to be intimidated by the faster cars in front of or behind me, and to drive my own line at my own pace."),
+        ("What I'm chasing in 2027", "I want to be on the podium at the Great Lakes Pro-Am at least once."),
+        ("For the kid at the fence", "I want that kid to see what's achievable by doing things yourself, and to go home and try to build something of their own."),
+        ("What a partner gets from me", "I don't believe in handouts and I don't support companies I don't personally believe in. If there's a name on the car, I'm fully behind it."),
+        ("Who I want to thank", "My parents. They make the effort to come out to any event they can, ride along in the passenger seat and cheer from the fence line. And my girlfriend, Katie. She's at every event, helping load and unload the truck and trailer, getting passengers in and out of the car, and being there no matter what happens on track.")],
        "0lumMKJw0Cg",
-       spec({"Chassis": "Fox body Mustang notchback", "Engine": "Turbocharged Ford EcoBoost swap", "Front suspension": "Synergy", "Cage and safety": "Cage Kits FIA roll cage", "Fuel system": "Radium fuel cell", "Built by": "Dalton, on Stroup Performance mounts"}),
-       ["GRIDLIFE Gingerman", "GRIDLIFE Watkins Glen", "GRIDLIFE Lime Rock Park", "Carlisle Ford Nationals", "Holley Ford Fest"],
-       blank_quick,
+       [("Chassis", "1988 Ford Mustang LX coupe"), ("Engine", "2.0 L EcoBoost, turbocharged"), ("Power", "400 whp and 430 lb-ft (dyno, Carlisle 2024)"), ("Engine management", "Factory Focus ST ECU, tuned by JEMSport with Dalton's own tweaks"),
+        ("Exhaust", "Custom downpipe into a Stinger Performance cat-back"), ("Cooling", "Mishimoto radiator, intercooler and oil cooler, Spal fans"), ("Fuel", "E85. Radium fuel cell, Walbro pumps"),
+        ("Transmission", "Tremec TKX with a McLeod clutch and flywheel"), ("Rear end", "Ford 8.8, 3.55 gears. Factory axles, custom driveshaft from Drive Line Services of Pittsburgh"), ("Suspension", "Feal 441 coilovers front and rear, BMR rear control arms"),
+        ("Angle kit", "Synergy Race Development mild kit"), ("Handbrake", "GKTech hydro on custom brackets, Synergy dual-caliper bracket"), ("Brakes", "Factory V8 Fox body"), ("Wheels", "American Racing Vintage Grooves, 18x6 front and 18x10 rear"),
+        ("Tires", "Accelera 651 225/40R18 front, Accelera PHI 265/35R18 rear. One to two pairs of rears a day"), ("Body and aero", "Maier Racing 3-inch flares, Carbon Creations GT500-style hood, eBay wing and bumpers"),
+        ("Livery", "Dark blue for now. Teal and black is coming, by Sean at Digital Designs and Graphics"), ("Cage", "FD-spec, from Cage Kits"), ("Cockpit", "NRG bucket seats, DND suede wheel on an NRG quick release, Dakota Digital VHX gauges"),
+        ("Weight", "About 2,500 lb"), ("Passenger seat", "Yes. Ride-alongs welcome"), ("This winter", "New livery, new turbo and a reworked power steering system"), ("Built by", "Dalton, with help from Travis and Corey"),
+        ("Favourite thing", "It's unique. Some people love it, some people hate it"), ("Would recommend", "Synergy Race Development, Cage Kits, Radium, Feal, JEMSport")],
+       ["GRIDLIFE Gingerman", "GRIDLIFE Watkins Glen", "GRIDLIFE Lime Rock Park", "Carlisle Ford Nationals", "Holley Ford Fest", "ClubLoose II at Midvale", "MatsErie Spring, Lake Erie Speedway", "Neon Glow, Lake Erie Speedway", "MatsErie Fall, Lake Erie Speedway"],
+       [("Pre-run ritual", "Hit the bathroom"), ("Song in the pits", "2010s pop or punk, most likely"), ("Track-day food", "Lake Erie Speedway's Buffalo Chicken Logs"),
+        ("Most-broken part", "The passenger door handle. Sounds like a joke. It isn't"), ("Dream tandem partner", "Chelsea DeNofa"), ("If not a Mustang", "An E36"), ("Can't live without in the van", "Battery pack"),
+        ("Most likely to hit a cone", "Corey"), ("Driving in three words", "Calculated, precise, consistent"), ("Unlimited parts budget", "A built 2.3 L stroker EcoBoost")],
        [("fox-cone.jpg", "The Fox body sliding past a cone with a second car in the smoke behind"), ("fox-side.jpg", "The Fox body in a panning shot"), ("fox-bank.jpg", "The Fox body on the banking under the lights"), ("fox-grid.jpg", "The Fox body side-on with a camera on the roof"), ("fox-rear.jpg", "The Fox body from behind, mid-slide"), ("fox-dirt.jpg", "The Fox body kicking up dirt off the edge of the track"), ("fox-bw.jpg", "Black and white shot of the Fox body throwing smoke past empty grandstands"), ("tandem-night-3.jpg", "Leading the My Little Pony car at night")],
        "@stroup_performance", [O["travis"], O["corey"]])
 
