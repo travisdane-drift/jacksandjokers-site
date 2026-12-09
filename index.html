@@ -22,6 +22,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<!-- Google Analytics (GA4). Only runs on the live domain, so deploy previews are not counted. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PEKT16LLR1"></script>
+<script>
+if (location.hostname.endsWith('jacksandjokersgarage.com')) {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PEKT16LLR1');
+}
+</script>
 </head>
 <body>
 <header class="site-head">
