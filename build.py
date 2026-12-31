@@ -3,7 +3,7 @@
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
-NAV = [("team.html", "Team"), ("schedule.html", "Schedule"), ("media.html", "Media"),
+NAV = [("team.html", "Team"), ("schedule.html", "Schedule"), ("media.html", "Media"), ("parts.html", "Parts"),
        ("index.html#ride", "Ride Along"), ("https://slidestarapparel.com", "Shop"), ("partners.html", "Partners")]
 PLAY = '<span class="play"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#0A0A0C"><path d="M7 4l14 8-14 8z"/></svg></span>'
 
@@ -558,6 +558,116 @@ driver("corey", "purple", "Corey", "Widebody New Edge", "Corey Grzywacz, No. 32.
         ("Most likely to hit a cone", "Me"), ("Driving in three words", "Committed, smooth, inconsistent"), ("Biggest trackside repair", "My finger, when the shift knob broke"),
         ("Unlimited parts budget", "A '68 fastback body on an S550 with an RB26. The Tokyo Drift car, but better")],
        [("corey-flip", ""), ("clip-corey-skidpad.jpg", "Broadcast frame of the New Edge on the Watkins Glen skidpad"), ("corey-concept.jpg", "Concept study sheet for the widebody New Edge: three-quarter, side, front and rear views with detail sketches")], "@zirgc", [O["travis"], O["dalton"]])
+
+# ---------------------------------------------------------------- Parts (what we run, with partner codes)
+SRD = "https://synergyracedevelopment.com"
+CODE = "jacks10"
+def srd(path=""):
+    """Synergy runs on BigCommerce, which applies a coupon from ?couponcode= on any storefront page."""
+    return f"{SRD}/{path}?couponcode={CODE}"
+MONKEY = "https://monkeyfabgarage.com"
+CARS = {"T": ("pink", "Travis"), "D": ("blue", "Dalton"), "C": ("purple", "Corey")}
+# (part, brand, cars, note, partner link or "")
+PARTS = [
+ ("Steering and handbrake", [
+  ("79&ndash;04 Mustang Mild angle kit", "Synergy Race Development", "D", "", srd("79-04-mustang-mild-angle-kit/")),
+  ("Angle kit", "Synergy Race Development", "TC", "Corey runs Synergy's original kit, from before the Mild and Wild kits.", srd("foxsn95new-edge-mustang/angle-kits/")),
+  ("Dual caliper bracket kit", "Synergy Race Development", "DC", "", srd("7904mustangdcbrackets")),
+  ("Handbrake and mount", "Synergy Race Development", "TC", "", srd("foxsn95new-edge-mustang/handbrakes/")),
+  ("Hydraulic handbrake", "GKTech", "D", "On custom brackets.", ""),
+ ]),
+ ("Suspension", [
+  ("441 coilovers, front and rear", "Feal Suspension", "TDC", "Travis runs the 441+.", ""),
+  ("Rear control arms", "BMR Suspension", "D", "", ""),
+  ("Anti-squat brackets", "Maximum Motorsports", "C", "", ""),
+ ]),
+ ("Safety and cockpit", [
+  ("FD-spec roll cage", "Cage Kits", "TDC", "Corey's goes in this winter.", ""),
+  ("Seats", "OMP", "T", "", ""),
+  ("Harnesses", "RaceQuip", "T", "", ""),
+  ("Bucket seats", "NRG", "D", "", ""),
+  ("Quick release", "NRG", "TD", "", ""),
+  ("Steering wheel", "Sparco", "T", "", ""),
+  ("Suede steering wheel", "DND", "D", "", ""),
+  ("VHX gauges", "Dakota Digital", "D", "", ""),
+ ]),
+ ("Fuel", [
+  ("Fuel cell", "Radium Engineering", "TD", "", ""),
+  ("Fuel pumps", "Walbro", "TD", "", ""),
+ ]),
+ ("Cooling", [
+  ("Aluminum radiator", "Mishimoto", "TDC", "", ""),
+  ("Intercooler and oil cooler", "Mishimoto", "D", "", ""),
+  ("Fans", "Spal", "D", "", ""),
+  ("Fan", "Derale", "T", "", ""),
+  ("Fan", "Maradyne", "C", "", ""),
+ ]),
+ ("Engine, tuning and exhaust", [
+  ("Tuning", "JEMSport", "TD", "", ""),
+  ("Tuning software", "HP Tuners", "T", "", ""),
+  ("Long-tube headers and crossover", "BBK", "T", "", ""),
+  ("Cat-back exhaust", "Stinger Performance", "D", "", ""),
+  ("X-pipe and cat-back", "Borla", "C", "", ""),
+ ]),
+ ("Drivetrain", [
+  ("Clutch", "McLeod", "TDC", "", ""),
+  ("TKX transmission", "Tremec", "D", "", ""),
+ ]),
+ ("Wheels and tires", [
+  ("PF01, 18x9", "Enkei", "T", "", ""),
+  ("Vintage Grooves, 18x6 and 18x10", "American Racing", "D", "", ""),
+  ("CS5", "ESR", "C", "", ""),
+  ("CT-006R, 18x9", "Cosmis", "C", "", ""),
+  ("Vezda rear tires", "Kenda", "T", "About 12 a weekend.", ""),
+  ("Azenis front tires", "Falken", "T", "", ""),
+  ("651 and PHI tires", "Accelera", "DC", "", ""),
+  ("AZ850 front tires", "Atturo", "C", "", ""),
+ ]),
+ ("Body and aero", [
+  ("Overfenders", "Synergy Race Development", "T", "", srd()),
+  ("Chassis wing", "Battle Aero", "T", "", ""),
+  ("3-inch flares", "Maier Racing", "D", "", ""),
+  ("GT500-style hood", "Carbon Creations", "D", "", ""),
+  ("CBR500 widebody fenders and skirts", "Duraflex", "C", "", ""),
+ ]),
+]
+def car_tags(cars):
+    return "".join(f'<span class="who" style="--c:var(--{CARS[c][0]})">{CARS[c][1]}</span>' for c in cars)
+def part_row(part, brand, cars, note, link):
+    shop = (f'<a class="btn sm primary" href="{link}" target="_blank" rel="noopener sponsored" data-out="synergy" data-part="{part.replace("&ndash;", "-")}">Shop with our code</a>'
+            if link else "")
+    return (f'<li class="part{" partner" if link else ""}"><div><p class="brand">{brand}</p><p class="name">{part}</p>'
+            + (f'<p class="small mute" style="margin-top:6px">{note}</p>' if note else "")
+            + f'</div><div class="whos">{car_tags(cars)}</div><div class="go">{shop}</div></li>')
+PARTS_HTML = "".join(f'<section><div class="wrap" style="padding-top:64px"><h2 class="d h3">{cat}</h2><ul class="parts">{"".join(part_row(*r) for r in rows)}</ul></div></section>' for cat, rows in PARTS)
+PARTS_COUNT = sum(len(r) for _, r in PARTS)
+
+page("parts.html", "What we run | Jacks & Jokers Garage", "Every part on the three Jacks & Jokers drift Mustangs, with team discount codes for our partners.", f"""
+<section><div class="wrap" style="padding-top:72px">
+<p class="k">Parts</p>
+<h1 class="d h1" style="margin-top:16px">What we run, <span class="pink">and why you can trust it.</span></h1>
+<p class="lead" style="margin-top:24px">Every part here is on one of our three cars and gets slid, bounced off rumble strips and driven home on a trailer all season. Where a brand is a partner, the button takes you to their store with our code already applied.</p>
+<p class="small mute" style="margin-top:16px">Some links use our team code. You get the discount and we may earn from the sale. We only list parts that are actually on the cars.</p>
+</div></section>
+<section><div class="wrap" style="padding-top:48px">
+<p class="k teal">Partner codes</p>
+<div class="row" style="margin-top:20px;gap:24px">
+<article class="card" style="--c:var(--pink)"><div class="body"><p class="k">Angle kits, handbrakes, brackets</p><h3 class="d h3" style="margin-top:8px">Synergy Race Development</h3>
+<p class="small soft" style="margin-top:12px">Steering angle and handbrake parts on all three cars. The link applies the code for you.</p>
+<p class="code" style="margin-top:18px"><span>Code</span><b>{CODE.upper()}</b><button class="chip" type="button" data-copy="{CODE.upper()}">Copy</button></p>
+<a class="btn sm primary" style="margin-top:18px" href="{srd()}" target="_blank" rel="noopener sponsored" data-out="synergy" data-part="store">Shop Synergy with our code</a></div></article>
+<article class="card" style="--c:var(--teal)"><div class="body"><p class="k">Wiring, connectors, fabrication</p><h3 class="d h3" style="margin-top:8px">Monkeyfab Garage</h3>
+<p class="small soft" style="margin-top:12px">Connectors, wire and plumbing parts for engine swaps and harness builds. Enter the code at checkout.</p>
+<p class="code" style="margin-top:18px"><span>Code</span><b>{CODE.upper()}</b><button class="chip" type="button" data-copy="{CODE.upper()}">Copy</button></p>
+<a class="btn sm primary" style="margin-top:18px" href="{MONKEY}" target="_blank" rel="noopener sponsored" data-out="monkeyfab" data-part="store">Shop Monkeyfab Garage</a></div></article>
+</div></div></section>
+{PARTS_HTML}
+<section class="sec"><div class="wrap"><div class="row panel" style="align-items:center">
+<div style="flex:1 1 420px"><p class="k">For brands</p><h2 class="d h3" style="margin-top:12px">On the cars but not a partner yet?</h2>
+<p class="soft" style="margin-top:14px">There are {PARTS_COUNT} parts on this page and most of the brands behind them are not partners yet. If yours is one of them, we are already telling people about it. Let's make it official.</p></div>
+<a class="btn sm" href="partners.html">Partner with us</a>
+</div></div></section>
+""")
 
 # ---------------------------------------------------------------- Driver questionnaire (unlisted)
 def slug(t):

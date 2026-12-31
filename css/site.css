@@ -150,3 +150,18 @@ label.k{display:block;margin-bottom:8px}
 @keyframes flipb{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
 @keyframes flipa{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.flip .b,.flip .lab.a{animation:none}.flip img.b{opacity:0}.flip .lab.b{display:none}}
+
+.parts{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.part{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.part>div:first-child{flex:1 1 320px;min-width:0}
+.part .brand{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.part.partner .brand{color:var(--pink)}
+.part .name{font-size:19px;font-weight:600;margin-top:4px}
+.part .whos{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 250px}
+.part .go{flex:0 0 220px;text-align:right}
+.who{font-size:13px;font-weight:700;padding:5px 10px;border-radius:3px;border:1px solid var(--c);color:var(--c)}
+.code{display:flex;align-items:center;gap:14px}
+.code span{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.code b{font:800 30px "Big Shoulders Display",sans-serif;letter-spacing:.06em}
+.code .chip{min-height:38px;padding:6px 14px}
+@media(max-width:720px){.part .go{flex:1 1 100%;text-align:left}.part .whos{flex:1 1 100%}}

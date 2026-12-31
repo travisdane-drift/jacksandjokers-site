@@ -105,4 +105,17 @@
       .catch(function () { msg.className = 'note err'; msg.textContent = 'That did not send. Please try again, or message us on Instagram @jacksandjokersgarage.'; })
       .then(function () { msg.hidden = false; btn.disabled = false; });
   });
+
+  // Partner links: count each click out to a partner store in Google Analytics.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[data-out]');
+    if (a && typeof window.gtag === 'function') {
+      window.gtag('event', 'partner_click', { partner: a.getAttribute('data-out'), part: a.getAttribute('data-part') || '', transport_type: 'beacon' });
+    }
+    var c = ev.target.closest && ev.target.closest('[data-copy]');
+    if (c) {
+      var code = c.getAttribute('data-copy'), done = function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () {});
+    }
+  });
 })();
