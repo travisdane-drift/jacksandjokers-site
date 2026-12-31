@@ -565,7 +565,8 @@ CODE = "jacks10"
 def srd(path=""):
     """Synergy runs on BigCommerce, which applies a coupon from ?couponcode= on any storefront page."""
     return f"{SRD}/{path}?couponcode={CODE}"
-MONKEY = "https://monkeyfabgarage.com"
+# Monkeyfab runs on Shopify: /discount/CODE holds the code for checkout, then sends the shopper on to ?redirect=
+MONKEY = f"https://monkeyfabgarage.com/discount/{CODE.upper()}?redirect=/collections/all"
 CARS = {"T": ("pink", "Travis"), "D": ("blue", "Dalton"), "C": ("purple", "Corey")}
 # (part, brand, cars, note, partner link or "")
 PARTS = [
@@ -657,9 +658,9 @@ page("parts.html", "What we run | Jacks & Jokers Garage", "Every part on the thr
 <p class="code" style="margin-top:18px"><span>Code</span><b>{CODE.upper()}</b><button class="chip" type="button" data-copy="{CODE.upper()}">Copy</button></p>
 <a class="btn sm primary" style="margin-top:18px" href="{srd()}" target="_blank" rel="noopener sponsored" data-out="synergy" data-part="store">Shop Synergy with our code</a></div></article>
 <article class="card" style="--c:var(--teal)"><div class="body"><p class="k">Wiring, connectors, fabrication</p><h3 class="d h3" style="margin-top:8px">Monkeyfab Garage</h3>
-<p class="small soft" style="margin-top:12px">Connectors, wire and plumbing parts for engine swaps and harness builds. Enter the code at checkout.</p>
+<p class="small soft" style="margin-top:12px">Connectors, wire and plumbing parts for engine swaps and harness builds. The link carries the code through to checkout. If it is not showing there, type it in.</p>
 <p class="code" style="margin-top:18px"><span>Code</span><b>{CODE.upper()}</b><button class="chip" type="button" data-copy="{CODE.upper()}">Copy</button></p>
-<a class="btn sm primary" style="margin-top:18px" href="{MONKEY}" target="_blank" rel="noopener sponsored" data-out="monkeyfab" data-part="store">Shop Monkeyfab Garage</a></div></article>
+<a class="btn sm primary" style="margin-top:18px" href="{MONKEY}" target="_blank" rel="noopener sponsored" data-out="monkeyfab" data-part="store">Shop Monkeyfab with our code</a></div></article>
 </div></div></section>
 {PARTS_HTML}
 <section class="sec"><div class="wrap"><div class="row panel" style="align-items:center">
